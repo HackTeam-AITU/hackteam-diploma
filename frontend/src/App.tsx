@@ -13,6 +13,7 @@ import { HomePage } from './pages/HomePage';
 import { InvitationsPage } from './pages/InvitationsPage';
 import { LoginPage } from './pages/LoginPage';
 import { ManagedHackathonPage } from './pages/ManagedHackathonPage';
+import { ManageTeamPage } from './pages/ManageTeamPage';
 import { MatchPage } from './pages/MatchPage';
 import { NewTrialPage } from './pages/NewTrialPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -22,6 +23,7 @@ import { RegisterPage } from './pages/RegisterPage';
 import { ResearchPage } from './pages/ResearchPage';
 import { SubmissionPage } from './pages/SubmissionPage';
 import { TeamPage } from './pages/TeamPage';
+import { TeamRoutes } from './pages/TeamRoutes';
 import { TeamTasksPage } from './pages/TeamTasksPage';
 import { TeammatesPage } from './pages/TeammatesPage';
 import { TrialPage } from './pages/TrialPage';
@@ -45,13 +47,16 @@ export function App() {
             <Route path="teammates" element={<TeammatesPage />} />
             <Route path="teammates/:id" element={<MatchPage />} />
             <Route path="invitations" element={<InvitationsPage />} />
-            <Route path="trial" element={<TrialPage />} />
-            <Route path="trial/new" element={<NewTrialPage />} />
-            <Route path="trial/review" element={<TrialReviewPage />} />
-            <Route path="team" element={<TeamPage />} />
+            <Route element={<TeamRoutes />}>
+              <Route path="trial" element={<TrialPage />} />
+              <Route path="trial/new" element={<NewTrialPage />} />
+              <Route path="trial/review" element={<TrialReviewPage />} />
+              <Route path="team" element={<TeamPage />} />
+              <Route path="team/manage" element={<ManageTeamPage />} />
+              <Route path="team/tasks" element={<TeamTasksPage />} />
+              <Route path="team/submission" element={<SubmissionPage />} />
+            </Route>
             <Route path="team/new" element={<CreateTeamPage />} />
-            <Route path="team/tasks" element={<TeamTasksPage />} />
-            <Route path="team/submission" element={<SubmissionPage />} />
             <Route path="profile" element={<ProfilePage />} />
             <Route path="research" element={<ResearchPage />} />
           </Route>
@@ -60,7 +65,9 @@ export function App() {
             <Route path="hackathons/new" element={<HackathonFormPage key="new" />} />
             <Route path="hackathons/:id" element={<ManagedHackathonPage />} />
             <Route path="hackathons/:id/edit" element={<HackathonFormPage key="edit" />} />
-            <Route path="projects" element={<EvaluationPage />} />
+          </Route>
+          <Route path="judge" element={<StaffLayout role="judge" />}>
+            <Route index element={<EvaluationPage />} />
           </Route>
           <Route path="admin" element={<StaffLayout role="admin" />}>
             <Route path="users" element={<AdminUsersPage />} />

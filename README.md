@@ -97,17 +97,17 @@ The following documentation is available or prepared for inclusion in the `docs/
 | Functional/non-functional requirements | [Requirements Specification](docs/requirements.md) |
 | Context, use case and component architecture | [System Architecture](docs/architecture.md) and [editable diagrams](diagrams/README.md) |
 | Shared tables and REST endpoints | [Data Model and API Contracts](docs/data-model-and-api.md) |
-| UX/UI prototype, desktop and mobile views | [UX/UI Prototype](docs/ux-prototype.md) · [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=5-2) |
+| UX/UI design, desktop and mobile views | [UX/UI Design](docs/ux-prototype.md) |
 | Verification and research protocol | [Evaluation Plan](docs/evaluation-plan.md) |
 | Roadmap, dependencies, responsibilities and risks | [Project Management and Risks](docs/project-management-risks.md) |
 | Reviewed feedback and response | [Supervisor Feedback](docs/supervisor-feedback.md) |
 | Specific design refinements and pending validation | [Research Design Refinements](docs/research-design-refinements.md) |
 
-The architecture folder includes editable `.drawio` source files and PNG exports. The Figma prototype demonstrates planned interactions; it is not the implemented application.
+The architecture folder includes editable `.drawio` source files and PNG exports. The interface is implemented in [`frontend/`](frontend/README.md) with example data and is not connected to the backend yet.
 
 ## Current progress and limitations
 
-**Documented:** literature, proposal, three interviews, competitor and technology analysis, software requirements, architecture diagrams, interactive UX/UI prototype, planned test scenarios, evaluation methodology, milestone and risk register. The supervisor-feedback wording has been agreed to in principle, according to the project team; the review summary and follow-up design refinements are documented separately.
+**Documented:** literature, proposal, three interviews, competitor and technology analysis, software requirements, architecture diagrams, UX/UI design with a frontend on example data, planned test scenarios, evaluation methodology, milestone and risk register. The supervisor-feedback wording has been agreed to in principle, according to the project team; the review summary and follow-up design refinements are documented separately.
 
 **Not yet claimed complete:** application backend/frontend implementation, integrated workflows, passing test results, actual Trial Sprint pilot, research participant outcome measurements, and proof of improved team quality. Proposed scheduling and scoring details require implementation and validation.
 

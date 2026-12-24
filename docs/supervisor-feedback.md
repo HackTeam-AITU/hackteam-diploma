@@ -25,7 +25,7 @@ The review concerns research, requirements, architecture, UX design, and project
 | User needs | [User Research](user-research.md) — three exploratory student interviews |
 | Alternatives | [Competitor Analysis](competitor-analysis.md) and [Technology Comparison](technology-comparison.md) |
 | Software design | [Requirements Specification](requirements.md) and [System Architecture](architecture.md) |
-| User experience | [UX/UI Prototype](ux-prototype.md) — interactive Figma prototype and exported screens |
+| User experience | [UX/UI Design](ux-prototype.md) — first an interactive Figma prototype, now screens implemented in `frontend/` |
 | Research/testing | [Verification and Evaluation Plan](evaluation-plan.md) |
 | Planning | [Project Management, Milestones and Risks](project-management-risks.md) |
 

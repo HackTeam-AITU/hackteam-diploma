@@ -1,6 +1,6 @@
-import type { Hackathon } from './types';
+import type { ManagedHackathon } from './types';
 
-type Schedule = Pick<Hackathon, 'startsAt' | 'endsAt' | 'timeZone'>;
+type Schedule = Pick<ManagedHackathon, 'startsAt' | 'endsAt' | 'timeZone'>;
 
 const format = (iso: string, timeZone: string, options: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat('en-GB', { timeZone, ...options }).format(new Date(iso));
@@ -12,7 +12,7 @@ export const day = (iso: string, timeZone = 'Asia/Almaty') => format(iso, timeZo
 export const dayTime = (iso: string, timeZone = 'Asia/Almaty') =>
   `${day(iso, timeZone)}, ${format(iso, timeZone, { hour: '2-digit', minute: '2-digit' })}`;
 
-/** The event days split for large dates: "6–8" and "Nov". */
+/** The event days split for large dates: "6–8" and "Nov". A draft without dates gets a dash. */
 export function eventDays({ startsAt, endsAt, timeZone }: Schedule) {
   if (!startsAt || !endsAt) return { days: '–', month: 'Dates' };
   const [from, to] = [startsAt, endsAt].map((iso) => format(iso, timeZone, { day: 'numeric' }));

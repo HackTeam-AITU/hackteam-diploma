@@ -5,7 +5,7 @@ import { PageHeader } from '../components/PageHeader';
 import { Status } from '../components/Status';
 import { dateKey, dateRange, day, dayTime, eventDays } from '../data/dates';
 import { useDemo } from '../data/DemoContext';
-import { hackathons, team, teamAds } from '../data/examples';
+import { hackathons, initialRegisteredIds, teamAds } from '../data/examples';
 import { isOpen, registrationStatus } from '../data/hackathonStatus';
 import { formatLabels } from '../data/labels';
 import styles from './HackathonPage.module.css';
@@ -13,16 +13,21 @@ import { NotFoundPage } from './NotFoundPage';
 
 export function HackathonPage() {
   const { id } = useParams();
-  const { registeredIds, update } = useDemo();
+  const { registeredIds, sentRequests, teams, update } = useDemo();
   const hackathon = hackathons.find((item) => item.id === id);
   if (!hackathon) return <NotFoundPage what="hackathon" />;
 
   const registered = registeredIds.includes(hackathon.id);
-  const hasTeam = team.hackathonId === hackathon.id;
+  const ownTeam = teams.find(({ hackathonId }) => hackathonId === hackathon.id);
   const { days, month } = eventDays(hackathon);
   const closes = dateKey(hackathon.registrationClosesAt);
   const [starts, ends] = [dateKey(hackathon.startsAt), dateKey(hackathon.endsAt)];
-  const lookingTeams = teamAds.filter((ad) => ad.hackathonId === hackathon.id).length;
+  const lookingTeams = teamAds.filter((ad) => ad.hackathonId === hackathon.id);
+  const withdraw = () =>
+    update({
+      registeredIds: registeredIds.filter((item) => item !== hackathon.id),
+      sentRequests: sentRequests.filter(({ teamId }) => !lookingTeams.some((ad) => ad.id === teamId)),
+    });
 
   return (
     <div className="page">
@@ -92,7 +97,7 @@ export function HackathonPage() {
             <div>
               <dt>Registered</dt>
               <dd>
-                {hackathon.registeredCount + Number(registered && !hasTeam)}
+                {hackathon.registeredCount + Number(registered) - Number(initialRegisteredIds.includes(hackathon.id))}
                 {hackathon.maxParticipants && ` of ${hackathon.maxParticipants}`}
               </dd>
             </div>
@@ -102,12 +107,12 @@ export function HackathonPage() {
             </div>
           </dl>
 
-          {registered && hasTeam && (
-            <Link className="button button-primary" to="/team">
+          {registered && ownTeam && (
+            <Link className="button button-primary" to="/team" onClick={() => update({ teamId: ownTeam.id })}>
               Open my team
             </Link>
           )}
-          {registered && !hasTeam && (
+          {registered && !ownTeam && (
             <>
               <Link className="button button-primary" to="/teammates?show=teams">
                 Find a team
@@ -115,7 +120,7 @@ export function HackathonPage() {
               <Link className="button" to={`/team/new?hackathon=${hackathon.id}`}>
                 Create a team
               </Link>
-              <button type="button" className="button" onClick={() => update({ registeredIds: registeredIds.filter((item) => item !== hackathon.id) })}>
+              <button type="button" className="button" onClick={withdraw}>
                 Withdraw
               </button>
             </>
@@ -128,9 +133,9 @@ export function HackathonPage() {
           <p className="muted small">
             {registered ? 'You choose your team. A recommendation never adds you to one.' : `You can register alone and look for a team until ${day(hackathon.startsAt)}.`}
           </p>
-          {lookingTeams > 0 && (
+          {lookingTeams.length > 0 && (
             <Link className={styles.teams} to="/teammates?show=teams">
-              {lookingTeams === 1 ? '1 team is' : `${lookingTeams} teams are`} looking for people
+              {lookingTeams.length === 1 ? '1 team is' : `${lookingTeams.length} teams are`} looking for people
               <Icon name="arrow" />
             </Link>
           )}

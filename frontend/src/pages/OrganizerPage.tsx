@@ -5,19 +5,21 @@ import { PageHeader } from '../components/PageHeader';
 import { Status } from '../components/Status';
 import { dateKey, day, eventDays } from '../data/dates';
 import { useDemo } from '../data/DemoContext';
-import { registeredTeams, today } from '../data/examples';
-import type { Hackathon } from '../data/types';
+import { today } from '../data/examples';
+import { registrationsOf } from '../data/registrations';
+import type { ManagedHackathon } from '../data/types';
 import styles from './OrganizerPage.module.css';
 
-function registrationPeriod({ registrationOpensAt, registrationClosesAt }: Hackathon) {
+function registrationPeriod({ registrationOpensAt, registrationClosesAt }: ManagedHackathon) {
+  if (!registrationOpensAt || !registrationClosesAt) return 'Not set';
   if (dateKey(registrationOpensAt) > today) return `Opens ${day(registrationOpensAt)}`;
   return `${dateKey(registrationClosesAt) < today ? 'Closed' : 'Closes'} ${day(registrationClosesAt)}`;
 }
 
 export function OrganizerPage() {
-  const { managedHackathons } = useDemo();
+  const { managedHackathons, teams: ownTeams } = useDemo();
   const current = managedHackathons[0];
-  const { total, confirmed } = registeredTeams[current.id];
+  const { total, confirmed, withoutTeam } = registrationsOf(current.id, ownTeams);
 
   return (
     <div className="page">
@@ -41,8 +43,9 @@ export function OrganizerPage() {
           <p>
             <strong>{confirmed}</strong> of {total} teams confirmed
           </p>
+          <p className="muted">{withoutTeam.length} people have no team yet</p>
           <Link className="button" to={`/organizer/hackathons/${current.id}`}>
-            See teams
+            See people and teams
           </Link>
         </div>
       </section>
@@ -65,12 +68,12 @@ export function OrganizerPage() {
           {managedHackathons.map((hackathon) => {
             const { days, month } = eventDays(hackathon);
             const draft = hackathon.status === 'DRAFT';
-            const finished = dateKey(hackathon.endsAt) < today;
+            const finished = hackathon.endsAt !== null && dateKey(hackathon.endsAt) < today;
             return (
               <tr key={hackathon.id}>
                 <th scope="row">{hackathon.name}</th>
                 <td data-label="Days">
-                  {days} {month}
+                  {hackathon.startsAt && hackathon.endsAt ? `${days} ${month}` : 'Not set'}
                 </td>
                 <td data-label="Registration">{registrationPeriod(hackathon)}</td>
                 <td data-label="People">{draft ? 'Not open yet' : hackathon.registeredCount}</td>
@@ -79,8 +82,8 @@ export function OrganizerPage() {
                 </td>
                 <td>
                   {finished ? (
-                    <Link className="text-link" to="/organizer/projects">
-                      Evaluate projects
+                    <Link className="text-link" to={`/organizer/hackathons/${hackathon.id}`}>
+                      See projects
                     </Link>
                   ) : (
                     <Link className="text-link" to={`/organizer/hackathons/${hackathon.id}/edit`} aria-label={`Edit ${hackathon.name}`}>

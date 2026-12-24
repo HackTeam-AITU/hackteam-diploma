@@ -98,6 +98,22 @@
   margin-top: 48px;
 }
 
+.waiting {
+  display: flex;
+  gap: 14px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.waiting svg {
+  flex: none;
+}
+
+.waiting strong,
+.waiting span {
+  display: block;
+}
+
 .answer {
   display: grid;
   margin-top: 12px;

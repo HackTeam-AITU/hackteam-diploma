@@ -1,0 +1,18 @@
+.hint,
+.error {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.error {
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.skills {
+  padding-left: 20px;
+  border-left: 4px solid var(--primary-tint);
+  border-radius: 2px;
+  animation: var(--enter);
+}

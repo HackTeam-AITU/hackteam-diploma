@@ -129,7 +129,7 @@ Implementation gates should check:
 
 ## 8. UX review — observable acceptance evidence
 
-The [UX/UI Prototype](ux-prototype.md) documents **18 principal desktop screens and mobile counterparts**, together with additional mobile states and navigation overlays. This is an interactive design artifact, not a deployed, tested web application.
+The [UX/UI Design](ux-prototype.md) documents **28 desktop screens and their mobile counterparts**, together with states and dialogs. They are implemented in `frontend/` with example data. This is not a deployed application, and it has not been tested with users.
 
 A future review should ask participants and organizers to perform real walkthroughs of the following scenarios and record date, reviewer role, obstacle, decision, and revision:
 

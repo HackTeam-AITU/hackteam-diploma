@@ -4,12 +4,13 @@ import { Person } from '../components/Avatar';
 import { Choices } from '../components/Choices';
 import { Field, useForm } from '../components/Field';
 import { PageHeader } from '../components/PageHeader';
-import { useDemo } from '../data/DemoContext';
-import { candidates, hackathons, team } from '../data/examples';
+import { day } from '../data/dates';
+import { useDemo, useTeam } from '../data/DemoContext';
+import { candidates } from '../data/examples';
 import { roleLabels } from '../data/labels';
+import { firstName as firstNameOf, inviteObstacle, withInvitation } from '../data/teamRules';
 import { NotFoundPage } from './NotFoundPage';
 
-const lastDay = hackathons.find(({ id }) => id === team.hackathonId)!.startsAt.slice(0, 10);
 const efforts = [
   ['1', '1 hour'],
   ['2', '2 hours'],
@@ -21,30 +22,48 @@ export function NewTrialPage() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const { sentInvitations, update } = useDemo();
+  const { team, hackathon } = useTeam();
   const candidate = candidates.find(({ id }) => id === (params.get('with') ?? 'dana-omarova'));
   const { values, errors, set, submit } = useForm(
     { goal: '', from: '2026-11-04', to: '2026-11-05', effort: '2' as (typeof efforts)[number][0], message: '' },
     ({ goal, from, to }) => ({
       goal: goal.trim() ? undefined : 'Describe one small result you can finish together',
       from: from ? undefined : 'Choose the first day',
-      to: !to ? 'Choose the last day' : to < from ? 'The last day is before the first one' : to >= lastDay ? 'Finish before the hackathon starts on 6 Nov' : undefined,
+      to: !to ? 'Choose the last day' : to < from ? 'The last day is before the first one' : to >= hackathon.startsAt.slice(0, 10) ? `Finish before the hackathon starts on ${day(hackathon.startsAt)}` : undefined,
     }),
   );
   if (!candidate) return <NotFoundPage what="person" />;
-  const firstName = candidate.name.split(' ')[0];
+  const firstName = firstNameOf(candidate.name);
+  const title = `Invite ${firstName} to a Trial Sprint`;
+  const back = { to: `/teammates/${candidate.id}`, label: `You and ${candidate.name}` };
+  const obstacle = inviteObstacle(team, sentInvitations);
+  if (obstacle) {
+    return (
+      <div className="page">
+        <PageHeader title={title} lead={obstacle} back={back} />
+      </div>
+    );
+  }
 
   return (
     <div className="page">
-      <PageHeader title={`Invite ${firstName} to a Trial Sprint`} lead="One small task, a few hours each, before anyone joins the team" back={{ to: `/teammates/${candidate.id}`, label: `You and ${candidate.name}` }} />
+      <PageHeader title={title} lead="One small task, a few hours each, before anyone joins the team" back={back} />
 
       <div className="split">
         <form
           className="stack"
           noValidate
-          onSubmit={submit(({ from }) => {
-            const id = `sent-${candidate.id}`;
-            const invitation = { id, to: candidate.name, role: candidate.role, hackathonId: team.hackathonId, status: 'PENDING' as const, expiresAt: `${from}T12:00:00+05:00` };
-            update({ sentInvitations: [invitation, ...sentInvitations.filter((item) => item.id !== id)] });
+          onSubmit={submit(({ from, message }) => {
+            update({
+              sentInvitations: withInvitation(sentInvitations, {
+                kind: 'TRIAL',
+                team,
+                person: candidate,
+                role: candidate.role,
+                message: message.trim(),
+                expiresAt: `${from}T12:00:00+05:00`,
+              }),
+            });
             navigate('/invitations');
           })}
         >

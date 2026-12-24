@@ -9,7 +9,7 @@ import { PageHeader } from '../components/PageHeader';
 import { Status } from '../components/Status';
 import { dateRange } from '../data/dates';
 import { useDemo } from '../data/DemoContext';
-import { hackathons, trial } from '../data/examples';
+import { hackathons } from '../data/examples';
 import { isOpen, registrationStatus } from '../data/hackathonStatus';
 import { formatLabels } from '../data/labels';
 import type { EventFormat } from '../data/types';
@@ -21,7 +21,7 @@ const formats = [['ANY', 'Any format'], ...Object.entries(formatLabels)] as [For
 const noFilters = { query: '', format: 'ANY' as FormatFilter, openOnly: false };
 
 export function HackathonsPage() {
-  const { registeredIds } = useDemo();
+  const { registeredIds, team } = useDemo();
   const [filters, setFilters] = useState(noFilters);
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
 
@@ -83,7 +83,7 @@ export function HackathonsPage() {
         </div>
 
         <aside className={styles.calendar}>
-          <EventCalendar hackathons={found} registeredIds={registeredIds} trialDays={dateRange(trial.from, trial.to)} highlightedId={highlightedId} />
+          <EventCalendar hackathons={found} registeredIds={registeredIds} trialDays={team?.trial ? dateRange(team.trial.from, team.trial.to) : []} highlightedId={highlightedId} />
         </aside>
       </div>
     </div>

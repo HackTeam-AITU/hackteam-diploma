@@ -5,8 +5,10 @@ import { Avatar } from '../components/Avatar';
 import { CountGrid } from '../components/CountGrid';
 import { Field } from '../components/Field';
 import { PageHeader } from '../components/PageHeader';
-import { useDemo } from '../data/DemoContext';
-import { team } from '../data/examples';
+import { useTeam } from '../data/DemoContext';
+import { currentUserId } from '../data/examples';
+import { nameList, withStatus } from '../data/teamRules';
+import { NoTrial } from './TrialPage';
 import styles from './TrialReviewPage.module.css';
 
 const questions = [
@@ -16,9 +18,14 @@ const questions = [
 ] as const;
 
 export function TrialReviewPage() {
-  const { trialTasks, trialDecision, update } = useDemo();
+  const { team, hackathon, updateTeam } = useTeam();
   const [reflection, setReflection] = useState({ communication: '', coordination: '', improve: '' });
-  const done = trialTasks.filter(({ status }) => status === 'DONE').length;
+  const { trial, members } = team;
+  if (!trial) return <NoTrial teamName={team.name} />;
+
+  const done = trial.tasks.filter(({ status }) => status === 'DONE').length;
+  const others = members.filter(({ id, inTrial }) => inTrial && id !== currentUserId);
+  const join = () => updateTeam(withStatus({ ...team, trial: { ...trial, decision: 'JOIN' }, members: members.map((member) => ({ ...member, inTrial: false })) }));
 
   return (
     <div className="page">
@@ -27,10 +34,10 @@ export function TrialReviewPage() {
       <div className="split">
         <div className="stack stack-large">
           <section className={styles.facts}>
-            <CountGrid filled={done} total={trialTasks.length} label="tasks done" columns={trialTasks.length} />
+            <CountGrid filled={done} total={trial.tasks.length} label="tasks done" columns={trial.tasks.length} />
             <div>
               <h2>
-                {done} of {trialTasks.length} tasks done
+                {done} of {trial.tasks.length} tasks done
               </h2>
               <p className="muted">Unfinished tasks are normal for a short trial. They say little about a person.</p>
             </div>
@@ -50,40 +57,46 @@ export function TrialReviewPage() {
         </div>
 
         <aside className="panel panel-primary stack">
-          {trialDecision === null && (
+          {trial.decision === null && (
             <>
               <div className="row">
-                {team.members.slice(1).map(({ name, role }) => (
-                  <Avatar key={name} name={name} role={role} size={64} />
+                {others.map(({ id, name, role }) => (
+                  <Avatar key={id} name={name} role={role} size={64} />
                 ))}
               </div>
-              <h2>Sam and Taylor want to continue</h2>
+              <h2>
+                {nameList(others)} {others.length === 1 ? 'wants' : 'want'} to continue
+              </h2>
               <p>The team is confirmed only if you agree too. If you part ways, nothing is written in your profile.</p>
-              <button type="button" className="button button-primary" onClick={() => update({ trialDecision: 'JOIN' })}>
+              <button type="button" className="button button-primary" onClick={join}>
                 Join {team.name}
               </button>
-              <button type="button" className="button" onClick={() => update({ trialDecision: 'LEAVE' })}>
+              <button type="button" className="button" onClick={() => updateTeam({ trial: { ...trial, decision: 'LEAVE' } })}>
                 Part ways
               </button>
             </>
           )}
-          {trialDecision === 'JOIN' && (
+          {trial.decision === 'JOIN' && (
             <div className="enter stack" role="status">
-              <h2>{team.name} is confirmed</h2>
-              <p>All three of you agreed. The team space is open.</p>
+              <h2>{team.confirmed ? `${team.name} is confirmed` : `You are all in ${team.name}`}</h2>
+              <p>
+                {team.confirmed
+                  ? 'Everyone agreed. The team space is open.'
+                  : `Everyone agreed. ${hackathon.name} needs at least ${hackathon.minTeamSize} people, so find ${hackathon.minTeamSize - members.length} more.`}
+              </p>
               <Link className="button button-primary" to="/team">
-                Open the team space
+                {team.confirmed ? 'Open the team space' : 'Open the team'}
               </Link>
             </div>
           )}
-          {trialDecision === 'LEAVE' && (
+          {trial.decision === 'LEAVE' && (
             <div className="enter stack" role="status">
               <h2>You did not join {team.name}</h2>
-              <p>Sam and Taylor will see only that you decided not to continue.</p>
+              <p>{nameList(others)} will see only that you decided not to continue.</p>
               <Link className="button button-primary" to="/teammates">
                 Find other people
               </Link>
-              <button type="button" className="button" onClick={() => update({ trialDecision: null })}>
+              <button type="button" className="button" onClick={() => updateTeam({ trial: { ...trial, decision: null } })}>
                 Change my decision
               </button>
             </div>

@@ -37,8 +37,9 @@ Checks the types and writes the production files to `dist/`.
 | `/hackathons`, `/hackathons/:id` | Catalog and hackathon page |
 | `/teammates`, `/teammates/:id` | Recommendations and their reasons, teams looking for people |
 | `/invitations`, `/trial`, `/trial/new`, `/trial/review` | Invitations and Trial Sprint |
-| `/team`, `/team/new`, `/team/tasks`, `/team/submission` | Team space, tasks, project submission |
-| `/organizer/...` | Hackathons, teams and project evaluation for organizers |
+| `/team`, `/team/new`, `/team/manage`, `/team/tasks`, `/team/submission` | Team space, team management, tasks, project submission |
+| `/organizer/...` | Hackathons, teams and registered people for organizers |
+| `/judge` | Project evaluation for judges |
 | `/admin/users` | Users and roles |
 
-The pages are not connected to the API yet. They use example data for 3 November 2026 from `src/data/examples.ts`. Changes stay in memory and disappear after a reload. Sign-in checks the form but not the password. The "View as" links in the footer switch between participant, organizer and administrator.
+The pages are not connected to the API yet. They use example data for 3 November 2026 from `src/data/examples.ts`. Changes stay in memory and disappear after a reload. Sign-in checks the form but not the password. The "View as" links in the footer switch between participant, organizer, judge and administrator.

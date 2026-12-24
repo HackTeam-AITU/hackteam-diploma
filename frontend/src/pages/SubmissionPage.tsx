@@ -6,13 +6,10 @@ import { Checklist } from '../components/Checklist';
 import { Field, isWebLink, useForm } from '../components/Field';
 import { PageHeader } from '../components/PageHeader';
 import { dayTime } from '../data/dates';
-import { useDemo } from '../data/DemoContext';
-import { hackathons, submissionDraft, team } from '../data/examples';
+import { useTeam } from '../data/DemoContext';
+import { nameList } from '../data/teamRules';
 import type { Submission } from '../data/types';
 import styles from './SubmissionPage.module.css';
-
-const hackathon = hackathons.find(({ id }) => id === team.hackathonId)!;
-const deadline = dayTime(hackathon.submissionDeadline);
 
 const validate = ({ title, summary, repository, demo }: Submission) => ({
   title: title.trim() ? undefined : 'Give the project a title',
@@ -22,8 +19,10 @@ const validate = ({ title, summary, repository, demo }: Submission) => ({
 });
 
 export function SubmissionPage() {
-  const { submission, update } = useDemo();
+  const { team, hackathon, updateTeam } = useTeam();
+  const { submission } = team;
   const [editing, setEditing] = useState(submission === null);
+  const deadline = dayTime(hackathon.submissionDeadline);
 
   return (
     <div className="page">
@@ -34,20 +33,21 @@ export function SubmissionPage() {
       />
       {editing ? (
         <SubmissionForm
-          initial={submission ?? submissionDraft}
+          initial={submission ?? { title: team.project ?? '', summary: team.goal, repository: '', demo: '' }}
           onSubmit={(valid) => {
-            update({ submission: valid });
+            updateTeam({ submission: valid, project: valid.title });
             setEditing(false);
           }}
         />
       ) : (
-        <Receipt submission={submission!} onEdit={() => setEditing(true)} />
+        <Receipt submission={submission!} teamName={team.name} onEdit={() => setEditing(true)} />
       )}
     </div>
   );
 }
 
 function SubmissionForm({ initial, onSubmit }: { initial: Submission; onSubmit: (submission: Submission) => void }) {
+  const { team, hackathon } = useTeam();
   const { values, errors, set, submit } = useForm(initial, validate);
   const missing = validate(values);
   const checks = [
@@ -66,7 +66,7 @@ function SubmissionForm({ initial, onSubmit }: { initial: Submission; onSubmit: 
         <Field label="Summary" hint="What it does and for whom" error={errors.summary}>
           {(control) => <textarea {...control} maxLength={600} value={values.summary} onChange={(event) => set({ summary: event.target.value })} />}
         </Field>
-        <Field label="Repository" hint="Check that the organizer can open it" error={errors.repository}>
+        <Field label="Repository" hint="Check that the judges can open it" error={errors.repository}>
           {(control) => (
             <input {...control} type="url" placeholder="https://github.com/team/project" value={values.repository} onChange={(event) => set({ repository: event.target.value })} />
           )}
@@ -85,17 +85,17 @@ function SubmissionForm({ initial, onSubmit }: { initial: Submission; onSubmit: 
         </h2>
         <Checklist items={checks} />
         <div className={styles.team}>
-          {team.members.map(({ name, role }) => (
-            <Avatar key={name} name={name} role={role} />
+          {team.members.map(({ id, name, role }) => (
+            <Avatar key={id} name={name} role={role} />
           ))}
         </div>
-        <p className="muted small">You submit for the whole team: Alex, Sam and Taylor. Everyone can change the project until {deadline}.</p>
+        <p className="muted small">You submit for the whole team: {nameList(team.members)}. Everyone can change the project until {dayTime(hackathon.submissionDeadline)}.</p>
       </aside>
     </div>
   );
 }
 
-function Receipt({ submission, onEdit }: { submission: Submission; onEdit: () => void }) {
+function Receipt({ submission, teamName, onEdit }: { submission: Submission; teamName: string; onEdit: () => void }) {
   return (
     <div className="split">
       <section className="panel stack" role="status">
@@ -112,7 +112,7 @@ function Receipt({ submission, onEdit }: { submission: Submission; onEdit: () =>
           </div>
           <div>
             <dt>Team</dt>
-            <dd>{team.name}</dd>
+            <dd>{teamName}</dd>
           </div>
         </dl>
         <div className="row actions-full">
@@ -123,7 +123,7 @@ function Receipt({ submission, onEdit }: { submission: Submission; onEdit: () =>
       </section>
       <aside className="stack stack-small">
         <h2>What happens next</h2>
-        <p className="muted">The jury looks at the projects after the deadline. Results stay closed until the organizer publishes them.</p>
+        <p className="muted">Judges look at the projects after the deadline. Results stay closed until the organizer publishes them.</p>
         <div>
           <Link className="button" to="/team">
             Back to the team

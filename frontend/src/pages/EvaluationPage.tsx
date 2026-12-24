@@ -4,31 +4,39 @@ import { Avatar } from '../components/Avatar';
 import { Field } from '../components/Field';
 import { PageHeader } from '../components/PageHeader';
 import { eventDays } from '../data/dates';
-import { pastHackathon, registeredTeams, rubric, type RegisteredTeam } from '../data/examples';
+import { useDemo } from '../data/DemoContext';
+import { eventRegistrations, pastHackathon, rubric, type RegisteredTeam } from '../data/examples';
+import type { Evaluation } from '../data/types';
 import styles from './EvaluationPage.module.css';
 
-const MAX = 10;
+/** Points for one criterion. */
+export const MAX_POINTS = 10;
 const { days, month } = eventDays(pastHackathon);
-const projects = registeredTeams[pastHackathon.id].teams.filter(({ project }) => project !== null);
+const projects = eventRegistrations[pastHackathon.id].teams.filter(({ project }) => project !== null);
 
 export function EvaluationPage() {
   const [selected, setSelected] = useState(projects[0]);
-  const [saved, setSaved] = useState<string[]>([]);
+  const { evaluations, update } = useDemo();
 
   return (
     <div className="page">
-      <PageHeader title="Evaluate projects" lead={`${pastHackathon.name}, ${days} ${month}. Results stay closed until you publish them.`} />
+      <PageHeader title="Evaluate projects" lead={`${pastHackathon.name}, ${days} ${month}. Teams see the results after the organizer publishes them.`} />
       <div className={styles.layout}>
         <nav aria-label="Projects" className={styles.projects}>
           {projects.map((team) => (
             <button key={team.name} type="button" aria-pressed={team === selected} onClick={() => setSelected(team)}>
               <strong>{team.project}</strong>
               {team.name}
-              {saved.includes(team.name) && ', evaluated'}
+              {evaluations[team.name] && ', evaluated'}
             </button>
           ))}
         </nav>
-        <Rubric key={selected.name} team={selected} saved={saved.includes(selected.name)} onSave={() => setSaved([...new Set([...saved, selected.name])])} />
+        <Rubric
+          key={selected.name}
+          team={selected}
+          evaluation={evaluations[selected.name]}
+          onSave={(evaluation) => update({ evaluations: { ...evaluations, [selected.name]: evaluation } })}
+        />
       </div>
     </div>
   );
@@ -36,13 +44,13 @@ export function EvaluationPage() {
 
 interface RubricProps {
   team: RegisteredTeam;
-  saved: boolean;
-  onSave: () => void;
+  evaluation: Evaluation | undefined;
+  onSave: (evaluation: Evaluation) => void;
 }
 
-function Rubric({ team, saved, onSave }: RubricProps) {
-  const [scores, setScores] = useState<Record<string, number>>(team === projects[0] ? { [rubric[0]]: 8, [rubric[1]]: 8, [rubric[2]]: 9 } : {});
-  const [feedback, setFeedback] = useState('');
+function Rubric({ team, evaluation, onSave }: RubricProps) {
+  const [scores, setScores] = useState(evaluation?.scores ?? (team === projects[0] ? { [rubric[0]]: 8, [rubric[1]]: 8, [rubric[2]]: 9 } : {}));
+  const [feedback, setFeedback] = useState(evaluation?.feedback ?? '');
   const [submitted, setSubmitted] = useState(false);
   const total = Object.values(scores).reduce((sum, score) => sum + score, 0);
   const missing = rubric.filter((criterion) => !scores[criterion]);
@@ -53,7 +61,7 @@ function Rubric({ team, saved, onSave }: RubricProps) {
       onSubmit={(event) => {
         event.preventDefault();
         setSubmitted(true);
-        if (missing.length === 0) onSave();
+        if (missing.length === 0) onSave({ scores, feedback });
       }}
     >
       <header className={styles.project}>
@@ -80,7 +88,7 @@ function Rubric({ team, saved, onSave }: RubricProps) {
         <fieldset key={criterion} className={styles.criterion}>
           <legend>{criterion}</legend>
           <div>
-            {Array.from({ length: MAX }, (_, index) => index + 1).map((value) => (
+            {Array.from({ length: MAX_POINTS }, (_, index) => index + 1).map((value) => (
               <label key={value} data-filled={value <= (scores[criterion] ?? 0)}>
                 <input type="radio" name={criterion} value={value} checked={scores[criterion] === value} onChange={() => setScores({ ...scores, [criterion]: value })} />
                 {value}
@@ -96,11 +104,11 @@ function Rubric({ team, saved, onSave }: RubricProps) {
 
       <footer className={styles.total}>
         <p>
-          <strong>{total}</strong> of {rubric.length * MAX}
+          <strong>{total}</strong> of {rubric.length * MAX_POINTS}
         </p>
         <div>
           <p role="status" className={submitted && missing.length > 0 ? styles.error : 'muted'}>
-            {submitted && missing.length > 0 ? `Choose points for: ${missing.join(', ')}` : saved ? 'Saved. The team does not see it yet.' : ''}
+            {submitted && missing.length > 0 ? `Choose points for: ${missing.join(', ')}` : evaluation ? 'Saved. The team does not see it yet.' : ''}
           </p>
           <button className="button button-primary">Save evaluation</button>
         </div>
