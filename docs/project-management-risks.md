@@ -254,4 +254,4 @@ The project's success will depend on the quality of implementation, testing, res
 - [Technology Comparison](technology-comparison.md)
 - [System Architecture](architecture.md)
 - [Verification and Evaluation Plan](evaluation-plan.md)
-- [UX/UI Prototype](ux-prototype.md)
+- [UX/UI Design](ux-prototype.md)

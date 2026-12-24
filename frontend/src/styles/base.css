@@ -106,6 +106,19 @@ main:focus {
   background: var(--primary-hover);
 }
 
+.button:disabled {
+  border-color: var(--line-on-surface);
+  background: none;
+  color: var(--muted);
+  cursor: default;
+}
+
+/* Actions that take something away. */
+.button-danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
 .button-small {
   padding: 9px 18px;
   border-radius: var(--radius-small);
@@ -118,6 +131,13 @@ main:focus {
   align-items: center;
   min-height: 44px;
   font-weight: 600;
+}
+
+/* A link inside a row of data: tall enough for a finger, while the row keeps its height. */
+.row-link {
+  display: inline-block;
+  margin: -10px 0;
+  padding: 10px 0;
 }
 
 .visually-hidden {

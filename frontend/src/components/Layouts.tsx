@@ -19,8 +19,13 @@ const participantItems: NavItem[] = [
 const organizerItems: NavItem[] = [
   { to: '/organizer', label: 'Overview', end: true },
   { to: '/organizer/hackathons/new', label: 'Create hackathon' },
-  { to: '/organizer/projects', label: 'Evaluate projects' },
 ];
+
+const staff = {
+  organizer: { items: organizerItems, person: 'Aigerim Sadykova, organizer' },
+  judge: { items: [{ to: '/judge', label: 'Evaluate projects' }], person: 'Nurlan Abay, judge' },
+  admin: { items: [{ to: '/admin/users', label: 'Users and roles' }], person: 'Administrator' },
+};
 
 const bottomItems = [
   { to: '/dashboard', label: 'Overview', icon: 'overview' },
@@ -51,7 +56,7 @@ export function ParticipantLayout() {
       <SiteHeader items={participantItems}>
         <NavLink className={styles.person} to="/profile">
           <Avatar name={profile.fullName} role={profile.roles[0]} size={36} />
-          {profile.fullName}
+          <span>{profile.fullName}</span>
         </NavLink>
       </SiteHeader>
       <Main />
@@ -68,11 +73,12 @@ export function ParticipantLayout() {
   );
 }
 
-export function StaffLayout({ role }: { role: 'organizer' | 'admin' }) {
+export function StaffLayout({ role }: { role: keyof typeof staff }) {
+  const { items, person } = staff[role];
   return (
     <>
-      <SiteHeader items={role === 'organizer' ? organizerItems : [{ to: '/admin/users', label: 'Users and roles' }]}>
-        <span className={styles.role}>{role === 'organizer' ? 'Aigerim Sadykova, organizer' : 'Administrator'}</span>
+      <SiteHeader items={items}>
+        <span className={styles.role}>{person}</span>
       </SiteHeader>
       <Main />
       <ViewSwitch />
@@ -89,6 +95,7 @@ function ViewSwitch() {
         View as
         <Link to="/dashboard">Participant</Link>
         <Link to="/organizer">Organizer</Link>
+        <Link to="/judge">Judge</Link>
         <Link to="/admin/users">Administrator</Link>
       </nav>
     </footer>

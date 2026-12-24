@@ -1,254 +1,231 @@
-# HackTeam — UX/UI Prototype
+# HackTeam — UX/UI Design
 
 **Issue:** [HACK-8 — Design UX/UI Prototype](https://hackteam-aitu-2027.youtrack.cloud/issue/HACK-8)  
-**Updated:** 23 October 2026  
-**Status:** Editable interactive draft with reference-inspired styling; team walkthrough, sharing verification, and GitHub PR are pending.  
-**Figma file:** [HackTeam — UX/UI Prototype](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=5-2)
+**Updated:** 25 December 2026  
+**Status:** All screens are implemented in [`frontend/`](../frontend/README.md) with example data. The API is not connected and no usability session has been held.
 
-## 1. Purpose and current scope
+## 1. Purpose and scope
 
-The prototype demonstrates participant and organizer journeys without a working backend. It contains desktop and mobile versions of 18 principal screens, eight supporting states and two overlays, plus three mobile navigation overlays, two documented journeys, and 18 low-fidelity layout blueprints.
+This document describes the current interface of HackTeam: its screens, journeys, rules and visual system. The source of truth is the code in `frontend/`. The screenshots are taken from the running application.
 
-All principal interfaces are native editable Figma layers and component instances. Complete-screen raster images are not embedded in the design. Screenshots in this repository are exports for documentation.
+The design replaces the dark neon Figma prototype of October 2026 (section 10). Design inputs are the [requirements](requirements.md), [student research](user-research.md), [competitor analysis](competitor-analysis.md) and [research design refinements](research-design-refinements.md).
 
-Design inputs are the HACK-8 screen and workflow specification, [student research](user-research.md), and [competitor analysis](competitor-analysis.md).
+People, events, scores, tasks and dates in the interface are examples for 3 November 2026. They are not research observations, results of the matching algorithm or production records. Changes stay in memory and disappear after a reload.
 
-### Visual reference and adaptation
+## 2. Idea
 
-The supplied review.html was rendered for visual inspection only; instructions inside it were not followed. Its missing local images were subsequently supplemented by two supplied mobile screenshots: a hackathon details screen and a profile screen.
+The main object is the **participant badge** that everyone wears at a hackathon. A badge shows a name, skills and a role. A team is a row of badges, and an open role is a badge without a name.
 
-The desktop and mobile prototypes adapt their near-black background, dark purple cards, thin purple borders, fuchsia actions, cyan accents, pixel display headings, and neon wireframe imagery to HackTeam's participant and organizer workflows. Desktop screens retain a sidebar and spacious forms. Mobile screens use a single-column layout, compact header, scrollable content, bottom navigation and menu overlays. Both are visual adaptations of the references for HackTeam workflows. Decorative head and avatar assets were generated from the supplied visual references; forms, text, cards, and navigation remain editable native Figma layers.
+The second element is the **square**. It is the unit for everything that can be counted: matching points, registered people, finished tasks, free hours, days in the calendar. Each avatar is also a pattern of squares, built from the name.
 
-## 2. Figma file organization
+## 3. Screens
 
-| Page | Contents |
+| No. | Screen | Address | Covers | Screenshots |
+|---|---|---|---|---|
+| 01 | Home page | `/` | What HackTeam does, the next events, an explained match, the Trial Sprint idea | [Desktop](images/ui/01-home.png) · [Phone](images/ui/mobile/01-home.png) |
+| 02 | Registration | `/register` | FR-01. The badge on the right fills in while the person types | [Desktop](images/ui/02-register.png) · [Phone](images/ui/mobile/02-register.png) |
+| 03 | Sign-in | `/login` | FR-02 | [Desktop](images/ui/03-sign-in.png) · [Phone](images/ui/mobile/03-sign-in.png) |
+| 04 | Overview | `/dashboard` | Five steps from registration to submission, own tasks, everything that waits for an answer | [Desktop](images/ui/04-overview.png) · [Phone](images/ui/mobile/04-overview.png) |
+| 05 | My profile | `/profile` | FR-06 to FR-11. Roles, skills, free hours, preferences, who sees what | [Desktop](images/ui/05-profile.png) · [Phone](images/ui/mobile/05-profile.png) |
+| 06 | Consent to the study | `/research` | FR-60. Separate from the account, can be changed at any time | [Desktop](images/ui/06-research-consent.png) · [Phone](images/ui/mobile/06-research-consent.png) |
+| 07 | Hackathon catalog | `/hackathons` | FR-42. Search, format, open registration, calendar | [Desktop](images/ui/07-hackathons.png) · [Phone](images/ui/mobile/07-hackathons.png) |
+| 08 | Hackathon page | `/hackathons/:id` | FR-43, FR-44. Dates on a timeline, team size, registration and withdrawal | [Desktop](images/ui/08-hackathon.png) · [Phone](images/ui/mobile/08-hackathon.png) |
+| 09 | People for my team | `/teammates` | FR-19, FR-22, FR-26. Reasons first, score second | [Desktop](images/ui/09-teammates.png) · [Phone](images/ui/mobile/09-teammates.png) |
+| 10 | Teams looking for people | `/teammates?show=teams` | UR-03. Open roles of other teams and "Ask to join" | [Desktop](images/ui/10-teams-looking.png) · [Phone](images/ui/mobile/10-teams-looking.png) |
+| 11 | Why this person | `/teammates/:id` | FR-20, FR-23. 100 squares for 100 points, four criteria, shared free hours | [Desktop](images/ui/11-match.png) · [Phone](images/ui/mobile/11-match.png) |
+| 12 | The same with missing data | `/teammates/:id` | Unknown points are dashed and are not counted as zero | [Desktop](images/ui/12-match-unknown-data.png) · [Phone](images/ui/mobile/12-match-unknown-data.png) |
+| 13 | Invitations | `/invitations` | FR-15, FR-16. Invitations received, requests to the own team, everything sent | [Desktop](images/ui/13-invitations.png) · [Phone](images/ui/mobile/13-invitations.png) |
+| 14 | Trial Sprint invitation | `/trial/new?with=:id` | FR-28. One task, days, hours per person | [Desktop](images/ui/14-new-trial-sprint.png) · [Phone](images/ui/mobile/14-new-trial-sprint.png) |
+| 15 | Trial Sprint | `/trial` | FR-30 to FR-32, FR-37, FR-38. Working days, tasks, agreements, work links | [Desktop](images/ui/15-trial-sprint.png) · [Phone](images/ui/mobile/15-trial-sprint.png) |
+| 16 | Trial Sprint decision | `/trial/review` | FR-34 to FR-36. Private notes and a separate decision | [Desktop](images/ui/16-trial-decision.png) · [Phone](images/ui/mobile/16-trial-decision.png) |
+| 17 | Team that is still forming | `/team` | FR-24. Members, free place, who has decided and who has not | [Desktop](images/ui/17-team-forming.png) · [Phone](images/ui/mobile/17-team-forming.png) |
+| 18 | Confirmed team | `/team` | FR-46. Contacts, progress, agreements | [Desktop](images/ui/18-team-confirmed.png) · [Phone](images/ui/mobile/18-team-confirmed.png) |
+| 19 | Create a team | `/team/new` | FR-13, FR-14. The number of roles follows the team size of the hackathon | [Desktop](images/ui/19-create-team.png) · [Phone](images/ui/mobile/19-create-team.png) |
+| 20 | Manage the team | `/team/manage` | FR-14, FR-17. Only for the leader | [Desktop](images/ui/20-manage-team.png) · [Phone](images/ui/mobile/20-manage-team.png) |
+| 21 | Tasks | `/team/tasks` | FR-47. To do, In progress, Done | [Desktop](images/ui/21-tasks.png) · [Phone](images/ui/mobile/21-tasks.png) |
+| 22 | Project submission | `/team/submission` | FR-48 to FR-50. Checklist of what is ready | [Desktop](images/ui/22-submission.png) · [Phone](images/ui/mobile/22-submission.png) |
+| 23 | Organizer overview | `/organizer` | FR-45. Places taken, confirmed teams, people without a team | [Desktop](images/ui/23-organizer.png) · [Phone](images/ui/mobile/23-organizer.png) |
+| 24 | Create or edit a hackathon | `/organizer/hackathons/new`, `/organizer/hackathons/:id/edit` | FR-40, FR-41. A draft needs only a name | [Desktop](images/ui/24-hackathon-form.png) · [Phone](images/ui/mobile/24-hackathon-form.png) |
+| 25 | Teams of a hackathon | `/organizer/hackathons/:id` | FR-45. Members, team status, project, points from the judge | [Desktop](images/ui/25-event-teams.png) · [Phone](images/ui/mobile/25-event-teams.png) |
+| 26 | People without a team | `/organizer/hackathons/:id?show=people` | FR-45. Names, emails, registration dates | [Desktop](images/ui/26-event-people.png) · [Phone](images/ui/mobile/26-event-people.png) |
+| 27 | Project evaluation | `/judge` | FR-51. The work of a judge, not of the organizer | [Desktop](images/ui/27-judge.png) · [Phone](images/ui/mobile/27-judge.png) |
+| 28 | Users and roles | `/admin/users` | FR-56. The administrator gives and takes roles | [Desktop](images/ui/28-users-and-roles.png) · [Phone](images/ui/mobile/28-users-and-roles.png) |
+
+### States and dialogs
+
+| State | What it shows |
 |---|---|
-| 01 — Flows & Wireframes | Participant and organizer journeys; 18 editable low-fidelity layout blueprints |
-| 02 — Design System | Color variables, spacing and radius tokens, typography, button variants, fields, navigation, badges, and reusable cards |
-| 03 — Interactive Prototype | Desktop screens and states; mobile variants arranged to their right beneath the “04 — Mobile Prototype” heading |
-
-The primary desktop viewport is 1440 × 1024. Overlays are 720 × 820 and 640 × 820. Mobile viewports are 390 × 844, with 390 × 740 team/task overlays and 366 px menu overlays. Long mobile screens scroll vertically; workspace navigation stays fixed at the bottom. These are separate mobile and desktop Figma layouts. A responsive website implementation and intermediate breakpoints are outside this artifact.
-
-## 3. Screen inventory
-
-| No. | Screen | Editable frame | Screenshot |
-|---|---|---|---|
-| 01 | Landing page | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=5-2) | [PNG](images/ux-prototype/01-landing.png) |
-| 02 | Registration | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=5-3) | [PNG](images/ux-prototype/02-signup.png) |
-| 03 | Login | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=5-4) | [PNG](images/ux-prototype/03-login.png) |
-| 04 | Participant dashboard | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=5-5) | [PNG](images/ux-prototype/04-dashboard.png) |
-| 05 | Profile & skills | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=5-6) | [PNG](images/ux-prototype/05-profile.png) |
-| 06 | Hackathon catalog | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=5-7) | [PNG](images/ux-prototype/06-catalog.png) |
-| 07 | Hackathon details | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=5-8) | [PNG](images/ux-prototype/07-details.png) |
-| 08 | Team search & formation | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=5-9) | [PNG](images/ux-prototype/08-search.png) |
-| 09 | Compatibility results | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=5-10) | [PNG](images/ux-prototype/09-compatibility.png) |
-| 10 | Invitations | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=5-11) | [PNG](images/ux-prototype/10-invitations.png) |
-| 11 | Trial Sprint workspace | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=5-12) | [PNG](images/ux-prototype/11-trial.png) |
-| 12 | Trial Sprint results | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=5-13) | [PNG](images/ux-prototype/12-trialResults.png) |
-| 13 | Team dashboard | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=5-14) | [PNG](images/ux-prototype/13-team.png) |
-| 14 | Task management | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=5-15) | [PNG](images/ux-prototype/14-tasks.png) |
-| 15 | Project submission | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=5-16) | [PNG](images/ux-prototype/15-submission.png) |
-| 16 | Organizer dashboard | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=5-17) | [PNG](images/ux-prototype/16-organizer.png) |
-| 17 | Create & edit hackathon | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=5-18) | [PNG](images/ux-prototype/17-eventForm.png) |
-| 18 | Project evaluation | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=5-19) | [PNG](images/ux-prototype/18-evaluation.png) |
-
-### Supporting states and overlays
-
-| State | Behavior |
-|---|---|
-| Matching loading | Shows a loading composition, then continues to compatibility results after a short delay |
-| Empty search | Explains no eligible matches and offers filter reset or profile updates |
-| Registration validation | Shows a missing-name error and disabled submission; clicking the name field returns to the populated registration example |
-| Submission validation | Shows the missing repository-link error and a recovery action |
-| Final team confirmed | Confirms that all example members accepted the team |
-| Submission received | Shows submission identity, time, and follow-up actions |
-| Hackathon published | Shows publication confirmation and registered teams |
-| Evaluation saved | Confirms that scores were recorded and remain unpublished |
-| Create team overlay | Captures team name, required roles, schedule, and goal |
-| Task detail overlay | Shows assignee, deadline, status, and save/cancel actions |
-
-These are visual prototype states, not live validation or persisted records.
-
-### Mobile screen inventory
-
-All existing desktop screen destinations have mobile counterparts. The group is on **03 — Interactive Prototype**, to the right of the desktop frames. Start at [Mobile landing](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-1048).
-
-| Screen/state | Editable frame | Screenshot |
-|---|---|---|
-| 01 — Landing page | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-1048) | [PNG](images/ux-prototype/mobile/01-landing.png) |
-| 02 — Registration | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-1084) | [PNG](images/ux-prototype/mobile/02-signup.png) |
-| 03 — Login | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-1122) | [PNG](images/ux-prototype/mobile/03-login.png) |
-| 04 — Participant dashboard | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-1155) | [PNG](images/ux-prototype/mobile/04-dashboard.png) |
-| 05 — Profile & skills | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-1225) | [PNG](images/ux-prototype/mobile/05-profile.png) |
-| 06 — Hackathon catalog | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-1308) | [PNG](images/ux-prototype/mobile/06-catalog.png) |
-| 07 — Hackathon details | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-1387) | [PNG](images/ux-prototype/mobile/07-details.png) |
-| 08 — Team search & formation | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-1454) | [PNG](images/ux-prototype/mobile/08-search.png) |
-| 09 — Compatibility results | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-1534) | [PNG](images/ux-prototype/mobile/09-compatibility.png) |
-| 10 — Invitations | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-1590) | [PNG](images/ux-prototype/mobile/10-invitations.png) |
-| 11 — Trial Sprint workspace | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-1652) | [PNG](images/ux-prototype/mobile/11-trial.png) |
-| 12 — Trial Sprint results | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-1733) | [PNG](images/ux-prototype/mobile/12-trialResults.png) |
-| 13 — Team dashboard | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-1799) | [PNG](images/ux-prototype/mobile/13-team.png) |
-| 14 — Task management | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-1868) | [PNG](images/ux-prototype/mobile/14-tasks.png) |
-| 15 — Project submission | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-1944) | [PNG](images/ux-prototype/mobile/15-submission.png) |
-| 16 — Organizer dashboard | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-2009) | [PNG](images/ux-prototype/mobile/16-organizer.png) |
-| 17 — Create & edit hackathon | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-2081) | [PNG](images/ux-prototype/mobile/17-eventForm.png) |
-| 18 — Project evaluation | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-2164) | [PNG](images/ux-prototype/mobile/18-evaluation.png) |
-| State — Matching / loading | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-2234) | [PNG](images/ux-prototype/mobile/19-loading.png) |
-| State — Search / empty | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-2291) | [PNG](images/ux-prototype/mobile/20-empty.png) |
-| State — Registration / validation | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-2337) | [PNG](images/ux-prototype/mobile/21-signupError.png) |
-| State — Submission / validation | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-2376) | [PNG](images/ux-prototype/mobile/22-submissionError.png) |
-| State — Team confirmed | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-2440) | [PNG](images/ux-prototype/mobile/23-teamConfirmed.png) |
-| State — Submission received | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-2512) | [PNG](images/ux-prototype/mobile/24-submissionSuccess.png) |
-| State — Hackathon published & teams | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-2561) | [PNG](images/ux-prototype/mobile/25-eventPublished.png) |
-| State — Evaluation saved | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-2625) | [PNG](images/ux-prototype/mobile/26-evaluationSuccess.png) |
-| Overlay — Create team | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-2694) | [PNG](images/ux-prototype/mobile/27-createTeam.png) |
-| Overlay — Task detail | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-2718) | [PNG](images/ux-prototype/mobile/28-taskModal.png) |
-| public navigation | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-5147) | [PNG](images/ux-prototype/mobile/29-publicMenu.png) |
-| participant navigation | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-5161) | [PNG](images/ux-prototype/mobile/30-participantMenu.png) |
-| organizer navigation | [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=26-5190) | [PNG](images/ux-prototype/mobile/31-organizerMenu.png) |
-
-### Mobile layout decisions
-
-- Authentication forms appear before explanatory content.
-- Multi-column forms, candidate lists and task boards stack vertically. Metric cards form a two-column grid; tabular records become labeled cards.
-- The fixed five-item bottom bar covers the main workspaces. Secondary routes and the participant/organizer switch are available in menu overlays.
-- Touch controls use at least 44 px targets. Long forms and content remain scrollable above the fixed navigation.
-- Mobile variants reuse the original color variables, decorative assets and design language. Mobile display typography is 24/36, primary pixel headings 18/28, body text 16/24 and small metadata 11/16. Metric values use compact Inter headings to avoid awkward wrapping.
-- All prototype examples remain staged; form entry, matching and persistence are not implemented.
+| [Invite to the team](images/ui/states/invite-to-team.png) | Role and message. The place stays reserved until the person answers |
+| [Reserved place](images/ui/states/place-reserved.png) | "Accept" is disabled with a reason while the last place is held for someone else |
+| [Ask to join](images/ui/states/ask-to-join.png) | The role is chosen from the open roles of the team |
+| [Remove a member](images/ui/states/remove-member.png) | Explains what the person loses and whether the team stays confirmed |
+| [Pass leadership and leave](images/ui/states/pass-leadership-and-leave.png) | A leader chooses the next leader first |
+| [No team yet](images/ui/states/no-team.png) | Replaces the team pages until the person has a team |
+| [Role limit](images/ui/states/role-limit.png) | The limit comes from the team size of the chosen hackathon |
+| [Draft without dates](images/ui/states/draft-without-dates.png) | "Not set" in place of missing dates |
+| [Empty search](images/ui/states/empty-search.png) | Explains the empty result and offers to clear the filters |
+| [Registration errors](images/ui/states/register-errors.png) | Each error is next to its field, the focus moves to the first one |
+| [Project submitted](images/ui/states/project-submitted.png) | What was sent and until when it can be changed |
+| [Evaluation saved](images/ui/states/evaluation-saved.png) | The team does not see the points before the results are published |
+| [Phone menu](images/ui/states/phone-menu.png) | All sections, including those that are not in the bottom bar |
 
 ## 4. Navigation
 
-Participant navigation contains Overview, Hackathons, Find teammates, Invitations, My team, Trial Sprint, and My profile.
+| Role | Sections |
+|---|---|
+| Visitor | Explore hackathons, Sign in, Get started |
+| Participant | Overview, Hackathons, Find teammates, Invitations, Trial Sprint, My team, profile |
+| Organizer | Overview, Create hackathon |
+| Judge | Evaluate projects |
+| Administrator | Users and roles |
 
-Organizer navigation contains Overview, Create hackathon, Registered teams, Evaluate projects, and Participant view.
+On a phone the sections move into a menu, and participants also have a bottom bar with five items.
 
-The selected section has a distinct visual treatment. Primary actions use the shared accent treatment; secondary actions use bordered surfaces.
+The "View as" links in the footer switch between the role interfaces while there is no sign-in. They do not grant permissions. The backend must check the role on every request.
 
-The workspace switch demonstrates the two role interfaces in this prototype. Actual application role permissions must be enforced by the backend; the prototype does not grant account permissions.
+## 5. Journeys
 
-## 5. Participant journey
+### Participant
 
-Use the Figma presentation flow **01 · Full participant journey** for desktop or **Mobile · Participant journey** for mobile.
+1. Open a hackathon from the home page or the catalog and register for it.
+2. Find a team in one of three ways: accept an invitation, ask a team to join, or create a team.
+3. Open a recommended person and read why they are recommended.
+4. As a leader, invite the person to the team or offer a Trial Sprint first.
+5. In a Trial Sprint, do one small task together and then decide separately whether to join.
+6. When the team is confirmed, work with the task board and submit the project before the deadline.
 
-1. From the landing page, choose **Create your profile** or **Get started**.
-2. On registration, choose **Create account** to open the profile.
-3. Review skills, preferred role, experience, availability, project links, and visibility information.
-4. Choose **Save profile & explore events**.
-5. Open a hackathon from the catalog.
-6. Review its rules, dates, team size, and submission requirements.
-7. Choose **Register & find teammates**.
-8. Search for participants or open the team-creation overlay.
-9. Choose **Find matches**; the loading state leads to compatibility results.
-10. Review skill coverage, availability, experience, and working-preference explanations.
-11. Choose **Send Trial Sprint invitation**.
-12. Review incoming and sent invitations. Accepting the trial is a voluntary action and does not confirm a final team.
-13. In the Trial Sprint workspace, review the goal, limited effort, working window, task assignments, deadlines, and progress.
-14. Open the Trial Sprint results and provide private reflection in the illustrated form.
-15. Confirm continued participation, or return to searching.
-16. After all example participants have accepted, the team-confirmed state leads to the shared project workspace.
-17. Open the task board, inspect task details, and return to the workspace.
-18. Submit project details and inspect the submission confirmation.
+### Team leader
 
-Declining an invitation or final collaboration returns the participant to search. The interface does not automatically convert a recommendation into confirmed membership.
+1. Create a team: hackathon, name, goal, open roles and skills for each role.
+2. Invite people and answer requests to join. Both are on the Invitations page.
+3. Use "Manage team" to change the name, goal and open roles, make another member the leader, or remove a member.
+4. Pass leadership before leaving. The last member disbands the team.
 
-## 6. Organizer journey
+### Organizer
 
-Use the Figma presentation flow **02 · Organizer workflow** for desktop or **Mobile · Organizer workflow** for mobile.
+1. Create a hackathon. A draft can be saved with only a name.
+2. Fill in the checklist and publish the hackathon.
+3. Watch registrations, teams that need more people, and people without a team.
+4. After the event, see projects and the points from the judge.
 
-1. Open the organizer overview.
-2. Choose **Create hackathon**.
-3. Review the event name, description, dates, registration cutoff, submission deadline, team-size rules, and participation format.
-4. Choose **Publish hackathon**.
-5. Review the publication confirmation and registered-team table.
-6. Choose **Review projects**.
-7. Inspect project evidence and the example evaluation rubric.
-8. Choose **Save evaluation**.
-9. Inspect the saved confirmation. Results remain private until a separate publication decision.
+### Judge
 
-Saving a draft and editing an existing event are also represented.
+1. Choose a submitted project and open its repository and demo.
+2. Give 1 to 10 points for each criterion and write feedback.
+3. Save. An evaluation can be saved only when every criterion has points.
 
-## 7. Visual system and design decisions
+### Administrator
 
-### Foundations
+Find a person by name or email and change their roles.
 
-- Near-black canvas (`#050507`), purple-black surfaces (`#0D0B13`), and raised surfaces (`#100D17`).
-- Fuchsia primary accent (`#E91DF4`), cyan secondary accent (`#61D8FF`), purple borders (`#372744`), and light text (`#F5F2FA`). Status badges include text labels as well as color.
-- Shared semantic variables alias primitive colors; spacing and radii use reusable tokens.
-- Press Start 2P for display headings (32/48) and principal headings (24/36), Inter for H2/H3 and body/interface text, and Space Mono for small metadata and captions (12/16).
-- Neon wireframe head on the landing and hackathon screens; a hooded neon avatar in the profile preview. These are decorative raster assets, not complete-screen screenshots.
-- A spacing rhythm based on 4 and 8 px multiples.
-- Shared 44 px action controls.
-- Reusable component instances for buttons, navigation, fields, badges, event cards, candidate cards, metric cards, and task cards.
-- Button variants include default, hover, disabled, loading, and focus appearance. A complete browser keyboard implementation is outside this Figma artifact.
+## 6. Interface rules
 
-### Product decisions
+**Matching**
 
-- Matching results explain their contributing factors. A match score is not a personal reliability rating.
-- Trial participation and final team confirmation are separate decisions.
-- Trial feedback is presented as private, not automatically published in a profile.
-- A participant with no recorded history is shown as new, rather than assigned a negative score.
-- Event registration and project submission show deadlines and clear outcomes.
-- Task cards use statuses consistent with the To do, In progress, and Done columns.
-- Administrative and organizer interfaces are visually separated from participant navigation.
+- Reasons come first, the score second.
+- The score is not a rating of the person and does not promise that the team will work well. The page says so.
+- Missing data is shown as "Not known". Its points are left out of the total ("58 of 80 points we know") and are not counted as zero.
+- A person without history is shown without history, not with a low score.
 
-Names, events, project links, scores, task counts, and dates within the interface are example prototype content. They are not research observations, implemented algorithm outputs, or production records.
+**Teams**
 
-## 8. Interaction coverage and inspection
+- A person has one team per hackathon.
+- Members and unanswered invitations together cannot exceed the largest team size.
+- An invitation to the team makes the person a member as soon as they accept. A Trial Sprint does not: joining is a separate decision.
+- A participant without a team can ask to join a team with a free place. The leader answers. A request does not reserve a place.
+- A team is confirmed as soon as it has the minimum number of members and returns to "still forming" when it falls below. There is no separate confirmation step. People in a Trial Sprint are not members yet.
+- The rules match the [data model and API contracts](data-model-and-api.md).
+- Unfinished tasks of a person who left go to the leader.
 
-A structural inspection performed before the visual restyling confirmed:
+**Privacy**
 
-- 18 principal frames and 10 supporting frames/overlays.
-- Native text and component instances in each principal screen.
-- No complete-screen image fills.
-- Text styles and native text layers throughout the inspected prototype.
-- No detected child bounds extending beyond their immediate layout containers after targeted repairs, allowing 1.5 px tolerance for strokes.
-- 256 recorded navigation, overlay, close, and loading-transition actions.
-- All 17 inspected essential participant and organizer transitions have valid destinations.
+- Trial Sprint notes are private and never appear in a profile.
+- Exact free hours are visible only if the person allows it.
+- Organizers see names, emails and registration dates. They do not see Trial Sprint notes.
+- Consent to the study is separate from the account. The product works the same with either answer.
 
-After the reference-inspired restyling, a fresh batch export contained all 28 frames. All 18 principal PNGs were verified as 1440 × 1024; the eight supporting states have the same size, and the two overlays are 720 × 820 and 640 × 820. All PNG files decoded successfully. The 18 principal screenshots were visually inspected in two overview sheets. Task-status consistency and shared field/card sizing had been corrected during the earlier inspection.
+## 7. Visual system
 
-The restyled hackathon-details export was also inspected at full size. The recorded structural navigation check predates the restyling, so reviewers should replay both interactive journeys. Separate visual inspection of the Flows & Wireframes and Design System pages remains pending; the connected Figma Starter plan's tool-call limit prevented their additional exports during construction.
+The values are in [`tokens.css`](../frontend/src/styles/tokens.css).
 
-This inspection does not replace team review or a usability walkthrough. Form contents and task updates are staged Figma states; there is no backend or production data persistence.
+| Token | Value | Use |
+|---|---|---|
+| Ink | `#0E1A33` | Text, marks of finished steps |
+| Muted | `#42506E` | Secondary text |
+| Page | `#FFFFFF` | Background |
+| Surface | `#E4EBF7` | Panels |
+| Primary | `#1B45E0` | Main actions, selected items, filled squares |
+| Amber | `#FFB45C` | Trial Sprint and design roles, always with dark text |
+| Danger | `#B3261E` | Errors, removing and leaving |
+| Control line | `#5D6B8A` | Borders of fields and buttons |
 
-### Mobile inspection on 23 October 2026
+- **Font:** Onest for the whole interface.
+- **Corners:** 14 px for small buttons, 18 px for controls, 26 px for cards, 34 px for panels. There are no sharp corners.
+- **Controls:** at least 44 px high on a phone.
+- **Motion:** 160 to 420 ms. Pages and panels appear softly, badges drop in on their lanyards. All of it is switched off when the system asks for reduced motion.
 
-The final native-layer inspection recorded 31 mobile frames: 18 principal screens, eight supporting states, two team/task overlays and three navigation overlays. It recorded 250 actions and checked 186 distinct source-to-destination routes from the desktop prototype. Every checked destination remains reachable directly or through a mobile menu in at most two transitions. There were no missing checked routes, invalid destinations, links back to desktop frames, or horizontal child-bound overflows beyond the 2 px inspection tolerance.
+### Contrast
 
-All 31 native PNG exports decoded successfully. Principal screens and states are 390 × 844, team/task overlays are 390 × 740, and menu sizes are 366 × 316, 366 × 616 and 366 × 496. Four overview sheets were used for visual inspection. Inspection led to corrections for wrapped metric/card heights, authentication form order, active navigation and metric readability.
+| Pair | Ratio | Needed |
+|---|---|---|
+| Ink on page / on surface | 17.29 / 14.43 | 4.5 |
+| Muted on page / on surface | 8.06 / 6.73 | 4.5 |
+| Primary on page / on surface | 7.06 / 5.89 | 4.5 |
+| Danger on page | 6.54 | 4.5 |
+| Ink on amber | 9.83 | 4.5 |
+| Control line on page / on surface | 5.34 / 4.45 | 3 |
 
-Presentation-mode spot checks also confirmed vertical scrolling in the mobile profile, a bottom bar that stays fixed during scrolling, the profile-save transition to the mobile catalog, opening the participant menu, and its transition to the mobile Trial Sprint workspace.
+## 8. Accessibility and screen sizes
 
-The route audit is structural; it does not establish that users can complete the journeys. Team review and a complete presentation-mode walkthrough remain required. Desktop screens and their existing journeys were retained.
+- Every field has a visible label. Errors are written next to the field and connected to it.
+- The focus is always visible and moves to the page content after navigation and into a dialog when it opens.
+- Color is never the only sign: each status also has text.
+- Free hours can be changed from the keyboard as well as with a mouse or finger.
+- Long tables turn into labeled cards on a phone.
 
-## 9. Review procedure and feedback
+Checked on 25 December 2026 in a Chromium browser with scripts:
 
-**Team review status: Pending.** No team comments, approvals, or usability results are claimed.
+- 29 addresses at 1440, 1100 and 390 px: no horizontal overflow, no console errors, no controls lower than 44 px on the phone width.
+- The participant menu stays on one line from 961 px up. Below that it becomes a menu button.
+- Scenarios: draft without dates, invitations and requests with their limits, joining and leaving, removing a member, passing leadership, role limits, evaluation, people without a team.
 
-Ask team members to walk through both primary flows, then open the registration validation, submission validation, and empty-search flows from Figma presentation.
+These checks do not replace a usability session. A second browser engine (NFR-15) and a screen reader have not been checked.
 
-Record actual feedback using this table:
+## 9. Review
 
-| Date | Reviewer | Screen/flow | Observation | Decision/change | Status |
-|---|---|---|---|---|---|
-| Pending | Pending | Pending | No review recorded yet | Pending | Pending |
+Findings of the team review of the frontend, December 2026:
 
-Review questions:
+| Finding | Change |
+|---|---|
+| A draft with only a name led to a blank page | Missing dates are stored as `null` and shown as "Not set" |
+| A leader could not see or answer requests to join | Requests on Invitations, on the team page and in Overview, with Accept and Decline |
+| A person could be invited only to a Trial Sprint | A direct invitation to the team (FR-15, FR-16). The Trial Sprint is optional |
+| A team could not be managed | Manage team page, removing, leaving, passing leadership (FR-14, FR-17) |
+| The organizer did not see people without a team | A separate list with emails and registration dates (FR-45) |
+| Projects were evaluated by the organizer | A judge has their own interface. The organizer sees the points (FR-51) |
+| The role limit was always 3 | It follows the largest team size of the hackathon |
+| The menu wrapped to two lines at about 1100 px | One line at every width where it is shown |
 
-1. Can the participant complete the team-formation journey and distinguish trial membership from final team confirmation?
-2. Are the effort, deadline, consent, and decision points of Trial Sprint clear?
-3. Are matching explanations understandable?
-4. Can the organizer publish an event, inspect teams, and evaluate a submission?
-5. Are empty, error, and success states understandable?
-6. Is the reference-inspired visual styling consistent and readable on desktop and mobile?
-7. Can participants reach lower content and actions by scrolling without the fixed mobile navigation covering them?
+The changes wait for a second review.
 
-## 10. Remaining acceptance work
+### Questions for a usability session
 
-- Replay participant and organizer journeys on desktop and mobile, including menu overlays, error recovery and long-screen scrolling.
-- Verify that the Figma file opens for the actual team members and supervisor. Access has not been independently checked and sharing permissions were not broadened.
-- Conduct a real team review and record the feedback and resulting changes.
-- Upload this document and the screenshots to the repository.
-- Open a Pull Request, obtain peer review, and merge the approved documentation.
+1. Does a participant understand the difference between a Trial Sprint and membership?
+2. Are the reasons of a recommendation clear without help?
+3. Can a leader answer a request, invite a person and pass leadership?
+4. Can an organizer publish an event and find people without a team?
+5. Are empty, error and success states clear?
+6. Can people reach everything they need on a phone?
 
-HACK-8 should remain in progress until its review and publication requirements are satisfied.
+No usability results are claimed yet.
+
+## 10. Earlier prototype
+
+The first version was an interactive Figma prototype with a dark background, fuchsia accents and pixel headings: [HackTeam — UX/UI Prototype](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=5-2). Its exports are kept in [`images/ux-prototype`](images/ux-prototype) as a record of the design process. They do not show the current interface.
+
+Main reasons for the change:
+
+- The borders of fields and cards had a contrast of 1.43 to 1, while 3 to 1 is needed, and cards merged with the background.
+- Pixel headings wrapped awkwardly on a phone, so parts of the prototype already used a plain font.
+- The matching page had no picture of how the score is formed.
+- Several screens from the requirements were missing: team announcements, creation of a Trial Sprint, consent to the study, roles for the administrator, visibility of the profile.

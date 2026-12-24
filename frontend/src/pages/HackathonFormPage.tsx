@@ -9,11 +9,12 @@ import { Status } from '../components/Status';
 import { day } from '../data/dates';
 import { useDemo } from '../data/DemoContext';
 import { formatLabels } from '../data/labels';
-import type { EventFormat, Hackathon } from '../data/types';
+import type { EventFormat, HackathonDate, ManagedHackathon } from '../data/types';
 import styles from './HackathonFormPage.module.css';
 import { NotFoundPage } from './NotFoundPage';
 
-const UTC_OFFSET = '+05:00';
+/** The value of a date field with the time zone of the event, or `null` while the field is empty. */
+const toIso = (value: string) => (value ? `${value}:00+05:00` : null);
 const formats = Object.entries(formatLabels) as [EventFormat, string][];
 const emptyForm = {
   name: '',
@@ -33,8 +34,8 @@ const emptyForm = {
 };
 type FormValues = typeof emptyForm;
 
-const toForm = (hackathon: Hackathon): FormValues => {
-  const local = (iso: string) => iso.slice(0, 16);
+const toForm = (hackathon: ManagedHackathon): FormValues => {
+  const local = (iso: string | null) => iso?.slice(0, 16) ?? '';
   return {
     ...hackathon,
     location: hackathon.location ?? '',
@@ -79,6 +80,7 @@ export function HackathonFormPage() {
 
   const published = existing?.status === 'PUBLISHED';
   const missing = validate(values);
+  const closesAt = toIso(values.registrationClosesAt);
   const checks = [
     ['Name and description', !missing.name && !missing.summary && !missing.description],
     ['Place', !missing.location],
@@ -87,19 +89,18 @@ export function HackathonFormPage() {
     ['Team size', !missing.minTeamSize && !missing.maxTeamSize],
   ] as const;
 
-  const save = (status: Hackathon['status']) => {
-    const iso = (value: string) => `${value}:00${UTC_OFFSET}`;
-    const hackathon: Hackathon = {
+  const save = (status: ManagedHackathon['status']) => {
+    const hackathon: ManagedHackathon = {
       ...values,
       id: existing?.id ?? `hackathon-${managedHackathons.length + 1}`,
       name: values.name.trim(),
       location: values.format === 'ONLINE' ? null : values.location.trim(),
       timeZone: 'Asia/Almaty',
-      registrationOpensAt: iso(values.registrationOpensAt),
-      registrationClosesAt: iso(values.registrationClosesAt),
-      startsAt: iso(values.startsAt),
-      submissionDeadline: iso(values.submissionDeadline),
-      endsAt: iso(values.endsAt),
+      registrationOpensAt: toIso(values.registrationOpensAt),
+      registrationClosesAt: toIso(values.registrationClosesAt),
+      startsAt: toIso(values.startsAt),
+      submissionDeadline: toIso(values.submissionDeadline),
+      endsAt: toIso(values.endsAt),
       minTeamSize: Number(values.minTeamSize),
       maxTeamSize: Number(values.maxTeamSize),
       maxParticipants: values.maxParticipants ? Number(values.maxParticipants) : null,
@@ -111,7 +112,7 @@ export function HackathonFormPage() {
     navigate('/organizer');
   };
 
-  const dateField = (key: 'registrationOpensAt' | 'registrationClosesAt' | 'startsAt' | 'submissionDeadline' | 'endsAt', label: string) => (
+  const dateField = (key: HackathonDate, label: string) => (
     <Field label={label} error={errors[key]}>
       {(control) => <input {...control} type="datetime-local" value={values[key]} onChange={(event) => set({ [key]: event.target.value })} />}
     </Field>
@@ -186,7 +187,7 @@ export function HackathonFormPage() {
           <div className="row actions-full">
             <button className="button button-primary">{published ? 'Save changes' : 'Publish hackathon'}</button>
             {!published && (
-              <button type="button" className="button" disabled={!values.name.trim()} onClick={() => save('DRAFT')}>
+              <button type="button" className="button" disabled={Boolean(missing.name || missing.minTeamSize || missing.maxTeamSize)} onClick={() => save('DRAFT')}>
                 Save draft
               </button>
             )}
@@ -203,12 +204,10 @@ export function HackathonFormPage() {
               location={values.format === 'ONLINE' ? null : values.location || null}
               minTeamSize={Number(values.minTeamSize)}
               maxTeamSize={Number(values.maxTeamSize)}
-              startsAt={values.startsAt ? `${values.startsAt}:00${UTC_OFFSET}` : ''}
-              endsAt={values.endsAt ? `${values.endsAt}:00${UTC_OFFSET}` : ''}
+              startsAt={toIso(values.startsAt)}
+              endsAt={toIso(values.endsAt)}
               timeZone="Asia/Almaty"
-              status={
-                <Status tone="active">{values.registrationClosesAt ? `Register by ${day(`${values.registrationClosesAt}:00${UTC_OFFSET}`)}` : 'Registration date'}</Status>
-              }
+              status={<Status tone="active">{closesAt ? `Register by ${day(closesAt)}` : 'Registration date'}</Status>}
             />
           </div>
           <div className="stack stack-small">

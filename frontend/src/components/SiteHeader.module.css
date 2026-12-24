@@ -33,6 +33,7 @@
 .nav > a {
   position: relative;
   padding: 10px 14px;
+  white-space: nowrap;
 }
 
 .nav a:not(:global(.button)) {
@@ -74,6 +75,13 @@
   background: none;
   color: var(--ink);
   cursor: pointer;
+}
+
+/* The participant navigation has the most items, so its links move closer before the menu button takes over. */
+@media (961px <= width <= 1240px) {
+  .nav > a:not(:global(.button)) {
+    padding-inline: 9px;
+  }
 }
 
 @media (max-width: 960px) {

@@ -4,13 +4,14 @@ import { Person } from '../components/Avatar';
 import { PageHeader } from '../components/PageHeader';
 import { TaskBoard } from '../components/TaskBoard';
 import { day } from '../data/dates';
-import { useDemo } from '../data/DemoContext';
-import { team, trial } from '../data/examples';
+import { useTeam } from '../data/DemoContext';
 import { roleLabels } from '../data/labels';
 import styles from './TrialPage.module.css';
 
 export function TrialPage() {
-  const { trialTasks, update } = useDemo();
+  const { team, updateTeam } = useTeam();
+  const { trial } = team;
+  if (!trial) return <NoTrial teamName={team.name} />;
   return (
     <div className="page">
       <PageHeader title="Trial Sprint" lead={`${team.name}: ${trial.goal.toLowerCase()}`}>
@@ -34,14 +35,14 @@ export function TrialPage() {
         </li>
       </ol>
 
-      <TaskBoard tasks={trialTasks} people={team.members} defaultDue={`${trial.to}T18:00`} onChange={(tasks) => update({ trialTasks: tasks })} />
+      <TaskBoard tasks={trial.tasks} people={team.members} defaultDue={`${trial.to}T18:00`} onChange={(tasks) => updateTeam({ trial: { ...trial, tasks } })} />
 
       <div className={styles.about}>
         <section>
           <h2>Who takes part</h2>
           <ul className={styles.people}>
-            {team.members.map(({ name, role }) => (
-              <li key={name}>
+            {team.members.map(({ id, name, role }) => (
+              <li key={id}>
                 <Person name={name} role={role} size={56}>
                   {roleLabels[role]}
                 </Person>
@@ -59,9 +60,21 @@ export function TrialPage() {
         </section>
         <section>
           <h2>What is recorded</h2>
-          <p className="muted">Tasks, deadlines and results are visible to the three of you. A link to outside work is a reference, not a proof. Nobody gets a rating.</p>
+          <p className="muted">Tasks, deadlines and results are visible to the people in the trial. A link to outside work is a reference, not a proof. Nobody gets a rating.</p>
         </section>
       </div>
+    </div>
+  );
+}
+
+export function NoTrial({ teamName }: { teamName: string }) {
+  return (
+    <div className="page">
+      <PageHeader title="Trial Sprint" lead={`${teamName} has no Trial Sprint. It is optional: a small task you do together before someone joins the team.`}>
+        <Link className="button button-primary" to="/teammates">
+          Choose who to try it with
+        </Link>
+      </PageHeader>
     </div>
   );
 }

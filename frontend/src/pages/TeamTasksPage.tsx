@@ -3,21 +3,18 @@ import { Link } from 'react-router';
 import { PageHeader } from '../components/PageHeader';
 import { TaskBoard } from '../components/TaskBoard';
 import { dayTime } from '../data/dates';
-import { useDemo } from '../data/DemoContext';
-import { hackathons, team } from '../data/examples';
-
-const hackathon = hackathons.find(({ id }) => id === team.hackathonId)!;
+import { useTeam } from '../data/DemoContext';
 
 export function TeamTasksPage() {
-  const { teamTasks, update } = useDemo();
+  const { team, hackathon, updateTeam } = useTeam();
   return (
     <div className="page">
-      <PageHeader title="Tasks" lead={`${team.project}, due ${dayTime(hackathon.submissionDeadline)}`} back={{ to: '/team', label: team.name }}>
+      <PageHeader title="Tasks" lead={`${team.project ?? hackathon.name}, due ${dayTime(hackathon.submissionDeadline)}`} back={{ to: '/team', label: team.name }}>
         <Link className="button" to="/team/submission">
           Submit project
         </Link>
       </PageHeader>
-      <TaskBoard tasks={teamTasks} people={team.members} defaultDue="2026-11-07T18:00" onChange={(tasks) => update({ teamTasks: tasks })} />
+      <TaskBoard tasks={team.tasks} people={team.members} defaultDue={`${hackathon.startsAt.slice(0, 10)}T18:00`} onChange={(tasks) => updateTeam({ tasks })} />
     </div>
   );
 }

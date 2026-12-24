@@ -1,34 +1,39 @@
 import { Link, useNavigate, useSearchParams } from 'react-router';
 
-import { Choices, toggled } from '../components/Choices';
 import { Field, useForm } from '../components/Field';
 import { PageHeader } from '../components/PageHeader';
 import { ParticipantBadge } from '../components/ParticipantBadge';
 import { toneFor } from '../components/pixels';
+import { TeamFields, validateTeam, type TeamValues } from '../components/TeamFields';
 import { useDemo } from '../data/DemoContext';
-import { hackathons, team } from '../data/examples';
-import { roleLabels, roleOptions } from '../data/labels';
-import type { RoleCode } from '../data/types';
+import { hackathons } from '../data/examples';
+import { roleLabels } from '../data/labels';
+import { newTeam, ownMembership } from '../data/teamRules';
 import styles from './CreateTeamPage.module.css';
+
+const back = { to: '/teammates', label: 'Find teammates' };
+const sizeOf = (hackathonId: string) => hackathons.find(({ id }) => id === hackathonId)?.maxTeamSize ?? 0;
 
 export function CreateTeamPage() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
-  const { profile, registeredIds } = useDemo();
+  const { profile, registeredIds, teams, update } = useDemo();
   // One team per hackathon, so events where the person already has a team are not offered.
-  const available = hackathons.filter(({ id }) => registeredIds.includes(id) && id !== team.hackathonId);
-  const { values, errors, set, submit } = useForm(
-    { hackathonId: params.get('hackathon') ?? available[0]?.id ?? '', name: '', goal: '', roles: [] as RoleCode[] },
-    ({ name, roles }) => ({
-      name: name.trim() ? undefined : 'Give the team a name',
-      roles: roles.length === 0 ? 'Choose who you are looking for' : roles.length > 3 ? 'A team has up to 4 people, so choose 3 roles at most' : undefined,
-    }),
-  );
+  const available = hackathons.filter(({ id }) => registeredIds.includes(id) && !teams.some(({ hackathonId }) => hackathonId === id));
+  const requested = available.find(({ id }) => id === params.get('hackathon')) ?? available[0];
+  const { values, errors, set, submit } = useForm<TeamValues & { hackathonId: string }>({ hackathonId: requested?.id ?? '', name: '', goal: '', openRoles: [] }, (team) => {
+    const problems = validateTeam(team, sizeOf(team.hackathonId) - 1);
+    return team.openRoles.length === 0 ? { ...problems, openRoles: 'Choose who you are looking for' } : problems;
+  });
 
   if (available.length === 0) {
     return (
       <div className="page">
-        <PageHeader title="Create a team" lead={`You already have ${team.name} for Campus Build Weekend. Register for another hackathon to start a new team.`} back={{ to: '/teammates', label: 'Find teammates' }}>
+        <PageHeader
+          title="Create a team"
+          lead={`${teams.length > 0 ? 'You already have a team for every hackathon you registered for. ' : ''}Register for ${teams.length > 0 ? 'another' : 'a'} hackathon to start a new team.`}
+          back={back}
+        >
           <Link className="button button-primary" to="/hackathons">
             Explore hackathons
           </Link>
@@ -37,11 +42,27 @@ export function CreateTeamPage() {
     );
   }
 
+  const maxTeamSize = sizeOf(values.hackathonId);
+  const role = profile.roles[0];
+
+  const create = ({ hackathonId, name, goal, openRoles }: typeof values) => {
+    const team = newTeam({
+      id: `team-${hackathonId}`,
+      hackathonId,
+      name: name.trim(),
+      goal: goal.trim(),
+      members: [ownMembership(profile.fullName, role, true)],
+      openRoles,
+    });
+    update({ teams: [...teams, team], teamId: team.id });
+    navigate('/team');
+  };
+
   return (
     <div className="page">
-      <PageHeader title="Create a team" lead="Say what you want to build and who is missing. You become the team leader." back={{ to: '/teammates', label: 'Find teammates' }} />
+      <PageHeader title="Create a team" lead="Say what you want to build and who is missing. You become the team leader." back={back} />
       <div className="split">
-        <form className="stack" noValidate onSubmit={submit(() => navigate('/teammates'))}>
+        <form className="stack" noValidate onSubmit={submit(create)}>
           <Field label="Hackathon">
             {(control) => (
               <select {...control} value={values.hackathonId} onChange={(event) => set({ hackathonId: event.target.value })}>
@@ -53,28 +74,20 @@ export function CreateTeamPage() {
               </select>
             )}
           </Field>
-          <Field label="Team name" error={errors.name}>
-            {(control) => <input {...control} maxLength={100} value={values.name} onChange={(event) => set({ name: event.target.value })} />}
-          </Field>
-          <Field label="Goal, optional" hint="One sentence people can agree or disagree with">
-            {(control) => <textarea {...control} maxLength={500} value={values.goal} onChange={(event) => set({ goal: event.target.value })} />}
-          </Field>
-          <div>
-            <Choices legend="Who are you looking for?" multiple options={roleOptions} selected={values.roles} onToggle={(role) => set({ roles: toggled(values.roles, role) })} />
-            {errors.roles && (
-              <p className={styles.error} role="alert">
-                {errors.roles}
-              </p>
-            )}
-          </div>
+          <TeamFields values={values} errors={errors} places={maxTeamSize - 1} maxTeamSize={maxTeamSize} set={set} />
           <div className="row actions-full">
             <button className="button button-primary">Create team</button>
           </div>
         </form>
 
         <aside className={styles.preview} aria-label="Team preview">
-          <ParticipantBadge name={profile.fullName} skills="Team leader" role={roleLabels[profile.roles[0]]} variant={toneFor(profile.roles[0])} />
-          <ParticipantBadge name="Free place" skills={`${Math.max(values.roles.length, 1)} to fill`} role={values.roles.map((role) => roleLabels[role]).join(', ') || 'Any role'} variant="blank" />
+          <ParticipantBadge name={profile.fullName} skills="Team leader" role={roleLabels[role]} variant={toneFor(role)} />
+          <ParticipantBadge
+            name="Free place"
+            skills={`${Math.max(values.openRoles.length, 1)} to fill`}
+            role={values.openRoles.map((item) => roleLabels[item.role]).join(', ') || 'Any role'}
+            variant="blank"
+          />
         </aside>
       </div>
     </div>

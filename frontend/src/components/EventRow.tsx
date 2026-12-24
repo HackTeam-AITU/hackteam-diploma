@@ -2,10 +2,10 @@ import type { ReactNode } from 'react';
 
 import { eventDays } from '../data/dates';
 import { formatLabels } from '../data/labels';
-import type { Hackathon } from '../data/types';
+import type { ManagedHackathon } from '../data/types';
 import styles from './EventRow.module.css';
 
-type EventRowProps = Pick<Hackathon, 'name' | 'summary' | 'format' | 'location' | 'minTeamSize' | 'maxTeamSize' | 'startsAt' | 'endsAt' | 'timeZone'> & {
+type EventRowProps = Pick<ManagedHackathon, 'name' | 'summary' | 'format' | 'location' | 'minTeamSize' | 'maxTeamSize' | 'startsAt' | 'endsAt' | 'timeZone'> & {
   status: ReactNode;
 };
 

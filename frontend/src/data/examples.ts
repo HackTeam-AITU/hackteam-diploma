@@ -1,5 +1,5 @@
 // Example content based on the UX prototype. Replace with API data when the backend modules exist.
-import type { Candidate, Criterion, Hackathon, Invitation, Profile, RoleCode, Submission, Task, TeamAd, Week } from './types';
+import type { Candidate, Criterion, Evaluation, Hackathon, Invitation, JoinRequest, Profile, ReceivedInvitation, RoleCode, Task, Team, TeamAd, TeamMember, Week } from './types';
 
 /** The examples describe this moment: the Trial Sprint is running, the hackathon has not started. */
 export const today = '2026-11-03';
@@ -8,7 +8,7 @@ const event = (
   id: string,
   name: string,
   summary: string,
-  details: Pick<Hackathon, 'description' | 'format' | 'location' | 'registeredCount' | 'maxParticipants'> & { days: [string, string]; closes: string },
+  details: Pick<Hackathon, 'description' | 'format' | 'location' | 'registeredCount' | 'maxParticipants'> & { days: [string, string]; closes: string; teamSize?: [number, number] },
 ): Hackathon => ({
   id,
   name,
@@ -23,8 +23,8 @@ const event = (
   startsAt: `${details.days[0]}T09:00:00+05:00`,
   submissionDeadline: `${details.days[1]}T18:00:00+05:00`,
   endsAt: `${details.days[1]}T20:00:00+05:00`,
-  minTeamSize: 3,
-  maxTeamSize: 4,
+  minTeamSize: details.teamSize?.[0] ?? 3,
+  maxTeamSize: details.teamSize?.[1] ?? 4,
   maxParticipants: details.maxParticipants,
   registeredCount: details.registeredCount,
   organizer: 'Aigerim Sadykova',
@@ -49,6 +49,7 @@ export const hackathons: Hackathon[] = [
     location: null,
     days: ['2026-11-13', '2026-11-15'],
     closes: '2026-11-09',
+    teamSize: [3, 5],
     registeredCount: 31,
     maxParticipants: null,
   }),
@@ -59,6 +60,7 @@ export const hackathons: Hackathon[] = [
     location: 'Astana',
     days: ['2026-11-20', '2026-11-22'],
     closes: '2026-11-16',
+    teamSize: [2, 3],
     registeredCount: 27,
     maxParticipants: 80,
   }),
@@ -224,16 +226,25 @@ export const candidates: Candidate[] = [
   },
 ];
 
+const member = (name: string, role: RoleCode, state: 'LEADER' | 'MEMBER' | 'TRIAL' = 'MEMBER'): TeamMember => ({
+  id: name.toLowerCase().replaceAll(' ', '-'),
+  name,
+  role,
+  email: `${name.split(' ')[0].toLowerCase()}@example.com`,
+  leader: state === 'LEADER',
+  inTrial: state === 'TRIAL',
+});
+
+/** The signed-in participant. */
+export const currentUserId = 'alex-morgan';
+
 export const teamAds: TeamAd[] = [
   {
     id: 'green-loop',
     name: 'Green Loop',
     hackathonId: 'climate-solutions-lab',
     goal: 'Show how much food the campus canteen throws away and help to share it',
-    members: [
-      { name: 'Jordan Park', role: 'BACKEND' },
-      { name: 'Mina Cho', role: 'DATA' },
-    ],
+    members: [member('Jordan Park', 'BACKEND', 'LEADER'), member('Mina Cho', 'DATA')],
     openRoles: [{ role: 'FRONTEND', skills: ['React', 'TypeScript'] }],
   },
   {
@@ -241,7 +252,7 @@ export const teamAds: TeamAd[] = [
     name: 'Open Door',
     hackathonId: 'open-innovation-jam',
     goal: 'Help new students find the right room, office and person in their first week',
-    members: [{ name: 'Aruzhan Nur', role: 'PRODUCT' }],
+    members: [member('Aruzhan Nur', 'PRODUCT', 'LEADER')],
     openRoles: [
       { role: 'FRONTEND', skills: ['React'] },
       { role: 'DESIGN', skills: ['Figma'] },
@@ -252,10 +263,7 @@ export const teamAds: TeamAd[] = [
     name: 'Plain Numbers',
     hackathonId: 'open-data-sprint',
     goal: 'Explain the city budget with pictures a school student can read',
-    members: [
-      { name: 'Leo Hart', role: 'DATA' },
-      { name: 'Madi Serik', role: 'BACKEND' },
-    ],
+    members: [member('Leo Hart', 'DATA', 'LEADER'), member('Madi Serik', 'BACKEND')],
     openRoles: [
       { role: 'DESIGN', skills: ['Figma', 'User research'] },
       { role: 'QA', skills: ['Testing'] },
@@ -263,80 +271,133 @@ export const teamAds: TeamAd[] = [
   },
 ];
 
-export const team = {
+export const initialTeam: Team = {
+  id: 'campus-builders',
   name: 'Campus Builders',
   hackathonId: 'campus-build-weekend',
   project: 'Campus companion',
   goal: 'A simple way for students to discover campus events and coordinate attendance',
+  members: [member('Alex Morgan', 'FRONTEND', 'LEADER'), member('Sam Rivera', 'BACKEND', 'TRIAL'), member('Taylor Kim', 'DESIGN', 'TRIAL')],
+  openRoles: [{ role: 'QA', skills: ['Testing'] }],
+  confirmed: false,
   agreement: ['Check in every day at 18:00', 'Raise blockers early', 'Keep the first version small'],
-  members: [
-    { name: 'Alex Morgan', role: 'FRONTEND' as RoleCode, email: 'alex@example.com', leader: true },
-    { name: 'Sam Rivera', role: 'BACKEND' as RoleCode, email: 'sam@example.com', leader: false },
-    { name: 'Taylor Kim', role: 'DESIGN' as RoleCode, email: 'taylor@example.com', leader: false },
-  ],
+  tasks: [
+    { id: 1, title: 'Build the project page', assignee: 'Alex Morgan', due: '2026-11-06T20:00', status: 'TODO' },
+    { id: 2, title: 'Write the demo script', assignee: 'Taylor Kim', due: '2026-11-07T20:00', status: 'TODO' },
+    { id: 3, title: 'Connect the profile form to the API', assignee: 'Sam Rivera', due: '2026-11-07T18:00', status: 'IN_PROGRESS' },
+    { id: 4, title: 'Test the main path on a phone', assignee: 'Alex Morgan', due: '2026-11-08T12:00', status: 'IN_PROGRESS' },
+    { id: 5, title: 'Define the project scope', assignee: 'Taylor Kim', due: '2026-11-06T12:00', status: 'DONE' },
+    { id: 6, title: 'Create the repository', assignee: 'Sam Rivera', due: '2026-11-06T11:00', status: 'DONE' },
+    { id: 7, title: 'Draw the event list', assignee: 'Taylor Kim', due: '2026-11-06T16:00', status: 'DONE' },
+    { id: 8, title: 'Set up the database', assignee: 'Sam Rivera', due: '2026-11-06T18:00', status: 'DONE' },
+  ] satisfies Task[],
+  submission: null,
+  trial: {
+    goal: 'Build and review one shared profile feature',
+    from: '2026-11-03',
+    to: '2026-11-04',
+    decisionOn: '2026-11-05',
+    window: '18:00\u2060–\u206020:00',
+    effort: '2 hours per person',
+    decision: null,
+    tasks: [
+      { id: 1, title: 'Sketch one shared feature', assignee: 'Alex Morgan', due: '2026-11-03T20:00', status: 'TODO' },
+      { id: 2, title: 'Connect the interface', assignee: 'Sam Rivera', due: '2026-11-04T18:00', status: 'IN_PROGRESS' },
+      { id: 3, title: 'Review the API contract', assignee: 'Taylor Kim', due: '2026-11-03T19:00', status: 'DONE', link: 'https://github.com/example/campus-companion/pull/1' },
+    ],
+  },
 };
 
-export const trial = {
-  goal: 'Build and review one shared profile feature',
-  from: '2026-11-03',
-  to: '2026-11-04',
-  decisionOn: '2026-11-05',
-  window: '18:00\u2060–\u206020:00',
-  effort: '2 hours per person',
-};
+/** Already counted in `registeredCount` of these events. */
+export const initialRegisteredIds = ['campus-build-weekend', 'open-innovation-jam'];
 
-export const initialTrialTasks: Task[] = [
-  { id: 1, title: 'Sketch one shared feature', assignee: 'Alex Morgan', due: '2026-11-03T20:00', status: 'TODO' },
-  { id: 2, title: 'Connect the interface', assignee: 'Sam Rivera', due: '2026-11-04T18:00', status: 'IN_PROGRESS' },
-  { id: 3, title: 'Review the API contract', assignee: 'Taylor Kim', due: '2026-11-03T19:00', status: 'DONE', link: 'https://github.com/example/campus-companion/pull/1' },
+const acceptedTrial = (personId: string, personName: string, role: RoleCode): Invitation => ({
+  id: `sent-${personId}`,
+  kind: 'TRIAL',
+  teamId: initialTeam.id,
+  personId,
+  personName,
+  role,
+  hackathonId: initialTeam.hackathonId,
+  message: '',
+  status: 'ACCEPTED',
+  expiresAt: '2026-11-03T12:00:00+05:00',
+});
+
+export const initialSentInvitations = [acceptedTrial('sam-rivera', 'Sam Rivera', 'BACKEND'), acceptedTrial('taylor-kim', 'Taylor Kim', 'DESIGN')];
+
+export const initialReceivedInvitations: ReceivedInvitation[] = [
+  {
+    id: 'received-open-door',
+    team: teamAds[1],
+    role: 'FRONTEND',
+    message: 'We saw your campus project. Would you build the map with us?',
+    trial: null,
+    status: 'PENDING',
+    expiresAt: '2026-11-06T18:00:00+05:00',
+  },
+  {
+    id: 'received-green-loop',
+    team: teamAds[0],
+    role: 'FRONTEND',
+    message: '',
+    trial: {
+      goal: 'Turn one week of canteen numbers into a page people understand',
+      from: '2026-11-10',
+      to: '2026-11-11',
+      window: '18:00\u2060–\u206020:00',
+      effort: '2 hours per person',
+    },
+    status: 'PENDING',
+    expiresAt: '2026-11-08T12:00:00+05:00',
+  },
 ];
 
-export const initialTeamTasks: Task[] = [
-  { id: 1, title: 'Build the project page', assignee: 'Alex Morgan', due: '2026-11-06T20:00', status: 'TODO' },
-  { id: 2, title: 'Write the demo script', assignee: 'Taylor Kim', due: '2026-11-07T20:00', status: 'TODO' },
-  { id: 3, title: 'Connect the profile form to the API', assignee: 'Sam Rivera', due: '2026-11-07T18:00', status: 'IN_PROGRESS' },
-  { id: 4, title: 'Test the main path on a phone', assignee: 'Alex Morgan', due: '2026-11-08T12:00', status: 'IN_PROGRESS' },
-  { id: 5, title: 'Define the project scope', assignee: 'Taylor Kim', due: '2026-11-06T12:00', status: 'DONE' },
-  { id: 6, title: 'Create the repository', assignee: 'Sam Rivera', due: '2026-11-06T11:00', status: 'DONE' },
-  { id: 7, title: 'Draw the event list', assignee: 'Taylor Kim', due: '2026-11-06T16:00', status: 'DONE' },
-  { id: 8, title: 'Set up the database', assignee: 'Sam Rivera', due: '2026-11-06T18:00', status: 'DONE' },
+/** Requests to the teams the current user leads. */
+export const initialJoinRequests: JoinRequest[] = [
+  {
+    id: 'request-dana-omarova',
+    teamId: initialTeam.id,
+    personId: 'dana-omarova',
+    role: 'QA',
+    message: 'I would like to test the app with you. This is my first hackathon.',
+    status: 'PENDING',
+  },
 ];
 
-export const initialSentInvitations: Invitation[] = [
-  { id: 'sent-1', to: 'Sam Rivera', role: 'BACKEND', hackathonId: 'campus-build-weekend', status: 'ACCEPTED', expiresAt: '2026-11-03T12:00:00+05:00' },
-  { id: 'sent-2', to: 'Taylor Kim', role: 'DESIGN', hackathonId: 'campus-build-weekend', status: 'ACCEPTED', expiresAt: '2026-11-03T12:00:00+05:00' },
-];
+export interface RegisteredTeam {
+  name: string;
+  members: string[];
+  confirmed: boolean;
+  project: string | null;
+}
 
-export const receivedInvitation = {
-  team: teamAds[0],
-  goal: 'Turn one week of canteen numbers into a page people understand',
-  from: '2026-11-10',
-  to: '2026-11-11',
-  effort: '2 hours per person',
-  window: '18:00\u2060–\u206020:00',
-  expiresAt: '2026-11-08T12:00:00+05:00',
-};
+const registeredTeam = (name: string, members: string[], confirmed: boolean, project: string | null = null): RegisteredTeam => ({ name, members, confirmed, project });
+const registration = (name: string, date: string) => ({ name, email: `${name.split(' ')[0].toLowerCase()}@example.com`, date: `2026-${date}T12:00:00+05:00` });
 
-export const submissionDraft: Submission = {
-  title: 'Campus companion',
-  summary: 'Discover campus events and coordinate attendance.',
-  repository: '',
-  demo: 'https://example.com/campus-demo',
-};
-
-const registeredTeam = (name: string, members: string[], confirmed: boolean, project: string | null = null) => ({ name, members, confirmed, project });
-export type RegisteredTeam = ReturnType<typeof registeredTeam>;
-
-/** The first teams of every hackathon and how many there are. */
-export const registeredTeams: Record<string, { total: number; confirmed: number; teams: RegisteredTeam[] }> = {
+/** What the organizer sees: the first teams, how many there are, and people who may still need a team. */
+export const eventRegistrations: Record<string, { total: number; confirmed: number; teams: RegisteredTeam[]; people: ReturnType<typeof registration>[] }> = {
   [hackathons[0].id]: {
-    total: 12,
+    total: 11,
     confirmed: 9,
     teams: [
-      registeredTeam('Campus Builders', ['Alex Morgan', 'Sam Rivera', 'Taylor Kim'], false),
       registeredTeam('Night Library', ['Aliya Kassen', 'Ben Osei', 'Chen Li', 'Damir Yer'], true),
       registeredTeam('Second Lunch', ['Hana Sato', 'Ilyas Tokar', 'Jana Weber'], true),
       registeredTeam('Room 404', ['Kai Moreno', 'Lina Popova'], false),
+    ],
+    people: [
+      registration('Alex Morgan', '10-28'),
+      registration('Sam Rivera', '10-24'),
+      registration('Taylor Kim', '10-25'),
+      registration('Dana Omarova', '11-01'),
+      registration('Jamie Lee', '10-26'),
+      registration('Timur Aliyev', '10-30'),
+      registration('Askar Zhumabek', '10-22'),
+      registration('Emma Fischer', '10-27'),
+      registration('Kamila Seitova', '10-29'),
+      registration('Noah Brandt', '10-31'),
+      registration('Olga Mirova', '11-02'),
+      registration('Ravi Menon', '11-02'),
     ],
   },
   [pastHackathon.id]: {
@@ -348,10 +409,16 @@ export const registeredTeams: Record<string, { total: number; confirmed: number;
       registeredTeam('Bus 12', ['Mira Holt', 'Nils Berg', 'Oraz Tulegen', 'Petra Novak'], true, 'Next bus'),
       registeredTeam('Paper Trail', ['Rita Salas', 'Said Karim', 'Uma Lind'], true),
     ],
+    people: [],
   },
 };
 
 export const rubric = ['Problem relevance', 'Implementation', 'User experience', 'Presentation'];
+
+/** Saved evaluations by team name. */
+export const initialEvaluations: Record<string, Evaluation> = {
+  'Quiet Floor': { scores: { [rubric[0]]: 9, [rubric[1]]: 7, [rubric[2]]: 8, [rubric[3]]: 8 }, feedback: '' },
+};
 
 export type PlatformRole = 'PARTICIPANT' | 'ORGANIZER' | 'MENTOR' | 'JUDGE' | 'ADMIN';
 

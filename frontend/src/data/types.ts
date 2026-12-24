@@ -24,6 +24,11 @@ export interface Hackathon {
   status: 'DRAFT' | 'PUBLISHED' | 'CANCELLED';
 }
 
+export type HackathonDate = 'registrationOpensAt' | 'registrationClosesAt' | 'startsAt' | 'submissionDeadline' | 'endsAt';
+
+/** An event as its organizer sees it. A draft can be saved before the dates are known, so any of them may be `null`. */
+export type ManagedHackathon = Omit<Hackathon, HackathonDate> & Record<HackathonDate, string | null>;
+
 export type RoleCode = 'FRONTEND' | 'BACKEND' | 'FULLSTACK' | 'MOBILE' | 'DESIGN' | 'DATA' | 'QA' | 'PRODUCT';
 
 /** One string per day, Monday first, one character per hour from 08:00 to 24:00. "1" means available. */
@@ -50,13 +55,53 @@ export interface Candidate {
   criteria: Criterion[];
 }
 
-export interface TeamAd {
+export interface TeamMember {
+  id: string;
+  name: string;
+  role: RoleCode;
+  email: string;
+  leader: boolean;
+  /** Takes part in the Trial Sprint and has not joined the team yet. */
+  inTrial: boolean;
+}
+
+export interface OpenRole {
+  role: RoleCode;
+  skills: string[];
+}
+
+export interface Team {
   id: string;
   name: string;
   hackathonId: string;
   goal: string;
-  members: { name: string; role: RoleCode }[];
-  openRoles: { role: RoleCode; skills: string[] }[];
+  project: string | null;
+  members: TeamMember[];
+  openRoles: OpenRole[];
+  confirmed: boolean;
+  agreement: string[];
+  tasks: Task[];
+  submission: Submission | null;
+  /** `null` when the team did not use the optional Trial Sprint. */
+  trial: Trial | null;
+}
+
+/** What people outside the team can see. */
+export type TeamAd = Pick<Team, 'id' | 'name' | 'hackathonId' | 'goal' | 'members' | 'openRoles'>;
+
+export interface TrialPlan {
+  goal: string;
+  from: string;
+  to: string;
+  window: string;
+  effort: string;
+}
+
+export interface Trial extends TrialPlan {
+  decisionOn: string;
+  tasks: Task[];
+  /** Decision of the current user. */
+  decision: 'JOIN' | 'LEAVE' | null;
 }
 
 export type TaskStatus = 'TODO' | 'IN_PROGRESS' | 'DONE';
@@ -70,13 +115,41 @@ export interface Task {
   link?: string;
 }
 
+export type AnswerStatus = 'PENDING' | 'ACCEPTED' | 'DECLINED';
+
+/** Sent by the leader. `TEAM` leads straight to membership, `TRIAL` only to the Trial Sprint. */
 export interface Invitation {
   id: string;
-  to: string;
+  kind: 'TEAM' | 'TRIAL';
+  teamId: string;
+  personId: string;
+  personName: string;
   role: RoleCode;
   hackathonId: string;
-  status: 'PENDING' | 'ACCEPTED' | 'DECLINED';
+  message: string;
+  status: AnswerStatus;
   expiresAt: string;
+}
+
+export interface ReceivedInvitation {
+  id: string;
+  team: TeamAd;
+  role: RoleCode;
+  message: string;
+  /** `null` when the invitation leads straight to the team. */
+  trial: TrialPlan | null;
+  status: AnswerStatus;
+  expiresAt: string;
+}
+
+/** A participant asks for a place, and the team leader answers. */
+export interface JoinRequest {
+  id: string;
+  teamId: string;
+  personId: string;
+  role: RoleCode;
+  message: string;
+  status: AnswerStatus;
 }
 
 export interface Submission {
@@ -84,6 +157,12 @@ export interface Submission {
   summary: string;
   repository: string;
   demo: string;
+}
+
+/** Points from a judge for every criterion of the event. */
+export interface Evaluation {
+  scores: Record<string, number>;
+  feedback: string;
 }
 
 export interface Profile {

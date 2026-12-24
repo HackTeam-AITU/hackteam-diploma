@@ -119,7 +119,8 @@ function TaskDialog({ task, people, onSave, onClose }: TaskDialogProps) {
         <Field label="Who does it">
           {(control) => (
             <select {...control} value={values.assignee} onChange={(event) => set({ assignee: event.target.value })}>
-              {people.map(({ name }) => (
+              {/* A finished task may belong to someone who has left the team. */}
+              {[...new Set([...people.map(({ name }) => name), task.assignee])].map((name) => (
                 <option key={name}>{name}</option>
               ))}
             </select>

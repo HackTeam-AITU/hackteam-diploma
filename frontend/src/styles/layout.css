@@ -203,4 +203,8 @@
   .actions-full > .button {
     flex: 1 1 100%;
   }
+
+  .actions-full:has(> .button + .button) {
+    width: 100%;
+  }
 }

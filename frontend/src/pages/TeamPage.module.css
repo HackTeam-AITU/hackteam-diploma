@@ -27,6 +27,26 @@
   --hang-delay: 330ms;
 }
 
+.switch {
+  margin-bottom: 24px;
+}
+
+.requests {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-top: 16px;
+  padding-block: 20px;
+}
+
+.leave {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
 .details {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

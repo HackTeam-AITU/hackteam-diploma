@@ -5,6 +5,12 @@
   margin-left: 8px;
 }
 
+.person span {
+  overflow: hidden;
+  max-width: 16ch;
+  text-overflow: ellipsis;
+}
+
 .role {
   margin-left: 16px;
   color: var(--muted);
@@ -39,7 +45,21 @@
   display: none;
 }
 
+/* Only the picture stays next to the full navigation. Screen readers still get the name. */
+@media (961px <= width <= 1160px) {
+  .person span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+}
+
 @media (max-width: 960px) {
+  .person span {
+    max-width: none;
+  }
+
   .person,
   .role {
     margin-left: 0;
