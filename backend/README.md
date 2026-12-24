@@ -55,6 +55,8 @@ The tests start their own temporary PostgreSQL. Test names carry the scenario nu
 
 ## Adding a module
 
+The tables, endpoints and owners are agreed in [Data Model and API Contracts](../docs/data-model-and-api.md).
+
 1. Create a package next to `identity` and a new migration `V2__...sql`. Never edit a migration that is already merged.
 2. Every endpoint requires login by default. Open or restrict it in `SecurityConfig`.
 3. Get the current user with `@AuthenticationPrincipal AccountPrincipal`. Check on the server that they own the resource.
