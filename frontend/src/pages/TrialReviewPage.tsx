@@ -68,7 +68,7 @@ export function TrialReviewPage() {
             </>
           )}
           {trialDecision === 'JOIN' && (
-            <div className="stack" role="status">
+            <div className="enter stack" role="status">
               <h2>{team.name} is confirmed</h2>
               <p>All three of you agreed. The team space is open.</p>
               <Link className="button button-primary" to="/team">
@@ -77,7 +77,7 @@ export function TrialReviewPage() {
             </div>
           )}
           {trialDecision === 'LEAVE' && (
-            <div className="stack" role="status">
+            <div className="enter stack" role="status">
               <h2>You did not join {team.name}</h2>
               <p>Sam and Taylor will see only that you decided not to continue.</p>
               <Link className="button button-primary" to="/teammates">

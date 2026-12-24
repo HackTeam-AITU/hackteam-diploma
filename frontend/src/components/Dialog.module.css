@@ -4,10 +4,12 @@
   border: 0;
   border-radius: var(--radius-panel);
   color: var(--ink);
+  animation: var(--enter);
 }
 
 .dialog::backdrop {
   background: rgb(14 26 51 / 0.5);
+  animation: var(--fade);
 }
 
 .title {
@@ -26,7 +28,7 @@
   height: 44px;
   padding: 0;
   border: 1.5px solid var(--control-line);
-  border-radius: 12px;
+  border-radius: var(--radius-small);
   background: none;
   cursor: pointer;
 }

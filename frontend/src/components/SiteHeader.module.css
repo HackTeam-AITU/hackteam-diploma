@@ -49,16 +49,18 @@
   content: '';
   position: absolute;
   bottom: 2px;
-  left: calc(50% - 4px);
-  width: 8px;
-  height: 8px;
+  left: calc(50% - 10px);
+  width: 20px;
+  height: 4px;
+  border-radius: 2px;
   background: var(--primary);
+  animation: var(--pop);
 }
 
 .nav > a:global(.button) {
   margin-left: 8px;
   padding: 9px 20px;
-  border-radius: 12px;
+  border-radius: var(--radius-small);
 }
 
 .menuButton {
@@ -68,7 +70,7 @@
   height: 44px;
   padding: 0;
   border: 1.5px solid var(--control-line);
-  border-radius: 12px;
+  border-radius: var(--radius-small);
   background: none;
   color: var(--ink);
   cursor: pointer;
@@ -85,9 +87,11 @@
     flex-direction: column;
     align-items: stretch;
     padding: 8px var(--gutter) 24px;
+    border-radius: 0 0 var(--radius-panel) var(--radius-panel);
     background: var(--page);
     box-shadow: 0 14px 32px rgb(14 26 51 / 0.14);
     font-size: 18px;
+    animation: var(--fade);
   }
 
   .nav[data-open='false'] {
@@ -99,7 +103,7 @@
   }
 
   .nav > a[aria-current='page']:not(:global(.button))::after {
-    top: calc(50% - 4px);
+    top: calc(50% - 2px);
     right: 4px;
     left: auto;
   }

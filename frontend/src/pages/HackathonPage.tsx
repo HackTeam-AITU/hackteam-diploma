@@ -33,10 +33,10 @@ export function HackathonPage() {
           <section>
             <h2 className="visually-hidden">Schedule</h2>
             <ol className={styles.days}>
-              {dateRange(closes, ends).map((date) => {
+              {dateRange(closes, ends).map((date, index) => {
                 const kind = date === closes ? 'closes' : date >= starts ? 'event' : 'trial';
                 return (
-                  <li key={date} data-kind={kind}>
+                  <li key={date} data-kind={kind} style={{ animationDelay: `${index * 45}ms` }}>
                     <strong>{Number(date.slice(8))}</strong>
                     <span>{new Date(`${date}T00:00Z`).toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC' })}</span>
                   </li>

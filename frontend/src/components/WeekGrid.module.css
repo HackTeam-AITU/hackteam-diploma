@@ -15,50 +15,86 @@
 }
 
 .hour b {
-  padding-bottom: 6px;
+  padding-bottom: 8px;
   color: var(--muted);
   font-weight: 500;
   text-align: center;
 }
 
 .hour i,
-.hour button::before {
-  display: block;
-  height: 28px;
-  margin: 2px;
-  background: var(--surface-hover);
-}
-
-.hour .one {
-  background: var(--cell-empty);
-}
-
-.hour .both {
-  background: var(--primary);
-}
-
 .hour button {
+  position: relative;
+  display: block;
+  height: 32px;
   padding: 0;
   border: 0;
   background: none;
-  cursor: pointer;
+  font-style: normal;
+  line-height: 32px;
+}
+
+.hour i::before,
+.hour button::before {
+  content: '';
+  position: absolute;
+  inset: 2px 3px;
+  border-radius: 12px;
+  background: var(--surface-hover);
+  transition:
+    background-color var(--quick),
+    border-radius var(--quick),
+    scale var(--quick);
 }
 
 .hour button::before {
-  content: '';
   background: var(--surface);
 }
 
-.hour button:hover::before {
+.hour .one::before {
   background: var(--cell-empty);
 }
 
+.hour .both::before,
 .hour button[aria-pressed='true']::before {
   background: var(--primary);
 }
 
-.hour button:focus-visible {
+.hour .above::before {
+  top: -1px;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.hour .below::before {
+  bottom: 0;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.hour small {
   position: relative;
+  display: block;
+  color: var(--on-primary);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.hour button {
+  cursor: pointer;
+}
+
+.hour button[aria-pressed='false']:hover::before {
+  background: var(--cell-empty);
+}
+
+.hour button[aria-pressed='false']:active::before {
+  scale: 0.9;
+}
+
+.hour button:focus-visible {
+  z-index: 1;
+  border-radius: 12px;
   outline-offset: 0;
 }
 
@@ -67,7 +103,18 @@
 }
 
 @media (pointer: coarse), (max-width: 600px) {
+  .hour button {
+    height: 44px;
+  }
+
+  .hour i::before,
   .hour button::before {
-    height: 40px;
+    inset: 2px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hour small {
+    font-size: 11px;
   }
 }

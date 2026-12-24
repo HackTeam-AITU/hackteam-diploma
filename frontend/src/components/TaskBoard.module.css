@@ -33,8 +33,9 @@
   display: grid;
   gap: 14px;
   padding: 18px;
-  border-radius: 16px;
+  border-radius: var(--radius-control);
   background: var(--page);
+  animation: var(--enter);
 }
 
 .column[data-status='DONE'] h3 {
@@ -59,10 +60,10 @@
 
 .controls select {
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 40px 0 14px;
   border: 1.5px solid var(--control-line);
-  border-radius: 12px;
-  background: var(--page);
+  border-radius: var(--radius-small);
+  background-color: var(--page);
   font-weight: 500;
 }
 
@@ -90,7 +91,7 @@
   min-height: 52px;
   margin-top: 10px;
   border: 2px dashed var(--control-line);
-  border-radius: 16px;
+  border-radius: var(--radius-control);
   background: none;
   font-size: 16px;
   font-weight: 600;

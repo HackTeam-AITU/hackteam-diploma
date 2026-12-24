@@ -1,0 +1,92 @@
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.enter,
+.page > *,
+.stagger > * {
+  animation: var(--enter);
+}
+
+.page > :nth-child(2),
+.stagger > :nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.page > :nth-child(n + 3),
+.stagger > :nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.stagger > :nth-child(4) {
+  animation-delay: 180ms;
+}
+
+.stagger > :nth-child(n + 5) {
+  animation-delay: 240ms;
+}
+
+/* Appears while it scrolls into view. Browsers without scroll timelines show it at once. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: enter linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  transition:
+    color var(--quick),
+    background-color var(--quick),
+    border-color var(--quick),
+    scale var(--quick);
+}
+
+.button:active {
+  scale: 0.97;
+}
+
+.icon-arrow,
+.icon-back {
+  transition: translate var(--quick);
+}
+
+a:hover .icon-arrow {
+  translate: 4px 0;
+}
+
+a:hover .icon-back {
+  translate: -4px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  *::backdrop {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

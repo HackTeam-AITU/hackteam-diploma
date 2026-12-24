@@ -48,7 +48,7 @@
 }
 
 .panel {
-  padding: clamp(24px, 2.4vw, 36px);
+  padding: clamp(24px, 2.8vw, 40px);
   border-radius: var(--radius-panel);
   background: var(--surface);
 }
@@ -83,6 +83,28 @@
 
 .small {
   font-size: 16px;
+}
+
+/* Links separated by hairlines. The rounded hover shape reaches past the text on both sides. */
+.rows > li {
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+
+.rows > li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.rows > li > a {
+  margin: 0 -12px;
+  padding-inline: 12px;
+  border-radius: var(--radius-card);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.rows > li > a:hover {
+  background: var(--surface-hover);
 }
 
 /* Label and value pairs separated by hairlines. */

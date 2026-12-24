@@ -75,7 +75,7 @@ export function InvitationsPage() {
               <p className="muted small">After the task, everyone decides separately whether to join. What you write in the reflection stays private.</p>
             </article>
           ) : (
-            <div className="panel stack stack-small" role="status">
+            <div className="enter panel stack stack-small" role="status">
               <h3>{invitationAnswer === 'ACCEPTED' ? `Your Trial Sprint with ${team.name} starts on ${day(received.from)}` : `You declined the invitation from ${team.name}`}</h3>
               <p className="muted">
                 {invitationAnswer === 'ACCEPTED'

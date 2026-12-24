@@ -12,7 +12,7 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--ink);
-  font: 400 18px/1.5 'Onest Variable', system-ui, sans-serif;
+  font: 400 18px/1.55 'Onest Variable', system-ui, sans-serif;
 }
 
 h1,
@@ -47,6 +47,14 @@ textarea {
   font: inherit;
 }
 
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%230e1a33' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
 h1,
 h2,
 h3 {
@@ -54,7 +62,9 @@ h3 {
   text-wrap: balance;
 }
 
+/* The radius rounds the focus ring of a plain link. */
 a {
+  border-radius: 8px;
   color: var(--primary);
 }
 
@@ -79,7 +89,6 @@ main:focus {
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 160ms ease-out;
 }
 
 .button:hover {
@@ -99,7 +108,7 @@ main:focus {
 
 .button-small {
   padding: 9px 18px;
-  border-radius: 12px;
+  border-radius: var(--radius-small);
   font-size: 16px;
 }
 
@@ -118,14 +127,4 @@ main:focus {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .button {
-    transition: none;
-  }
 }

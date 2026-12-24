@@ -9,6 +9,7 @@
   width: 100%;
   max-width: 520px;
   padding: clamp(40px, 6vw, 88px) var(--gutter);
+  animation: var(--enter);
 }
 
 .form h1 {
@@ -27,6 +28,8 @@
   display: flex;
   justify-content: center;
   overflow: hidden;
+  margin: 0 var(--gutter) var(--gutter) 0;
+  border-radius: var(--radius-panel);
   background: var(--surface);
 }
 

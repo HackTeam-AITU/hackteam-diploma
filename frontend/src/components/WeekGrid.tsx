@@ -10,6 +10,21 @@ const hourIndexes = (week: Week) => [...week[0]].map((_, index) => index);
 
 export const countHours = (week: Week) => week.join('').replaceAll('0', '').length;
 
+/** Neighbouring hours with the same mark are drawn as one block. */
+const joined = (marks: string, hour: number) => [marks[hour - 1] === marks[hour] && styles.above, marks[hour + 1] === marks[hour] && styles.below].filter(Boolean).join(' ');
+
+/** "18–21" for the hour that starts a block. */
+function blockTime(marks: string, hour: number) {
+  if (marks[hour - 1] === marks[hour]) return null;
+  let end = hour;
+  while (marks[end] === marks[hour]) end += 1;
+  return (
+    <small>
+      {hour + FIRST_HOUR}–{end + FIRST_HOUR}
+    </small>
+  );
+}
+
 export function WeekPicker({ week, onChange }: { week: Week; onChange: (week: Week) => void }) {
   const [active, setActive] = useState({ day: 0, hour: 10 });
   const painting = useRef<string | null>(null);
@@ -53,6 +68,7 @@ export function WeekPicker({ week, onChange }: { week: Week; onChange: (week: We
               <button
                 key={label}
                 type="button"
+                className={free ? joined(week[day], hour) : undefined}
                 data-cell={`${day}-${hour}`}
                 aria-pressed={free}
                 aria-label={`${label} ${hourLabel(hour)}`}
@@ -65,7 +81,9 @@ export function WeekPicker({ week, onChange }: { week: Week; onChange: (week: We
                   paint(day, hour, free ? '0' : '1');
                 }}
                 onPointerEnter={() => painting.current && paint(day, hour, painting.current)}
-              />
+              >
+                {free && blockTime(week[day], hour)}
+              </button>
             );
           })}
         </div>
@@ -76,18 +94,24 @@ export function WeekPicker({ week, onChange }: { week: Week; onChange: (week: We
 
 /** Two weeks on one grid: hours both people are free, and hours only one of them is. */
 export function WeekOverlap({ mine, theirs, name }: { mine: Week; theirs: Week; name: string }) {
-  const shared = mine.map((row, day) => [...row].map((cell, hour) => (cell === '1' && theirs[day][hour] === '1' ? '1' : '0')).join(''));
+  /** How many of the two are free: 0, 1 or 2. */
+  const marks = mine.map((row, day) => [...row].map((cell, hour) => Number(cell) + Number(theirs[day][hour])).join(''));
   return (
-    <div className={styles.grid} role="img" aria-label={`You and ${name} share ${countHours(shared)} free hours a week`}>
+    <div className={styles.grid} role="img" aria-label={`You and ${name} share ${marks.join('').split('2').length - 1} free hours a week`}>
       <Header />
       {hourIndexes(mine)
-        .filter((hour) => mine.some((row, day) => row[hour] === '1' || theirs[day][hour] === '1'))
+        .filter((hour) => marks.some((row) => row[hour] !== '0'))
         .map((hour) => (
           <div key={hour} className={styles.hour}>
             <span>{hourLabel(hour)}</span>
             {days.map((label, day) => {
-              const free = [mine, theirs].filter((week) => week[day][hour] === '1').length;
-              return <i key={label} className={[undefined, styles.one, styles.both][free]} />;
+              const mark = marks[day][hour];
+              if (mark === '0') return <i key={label} />;
+              return (
+                <i key={label} className={`${mark === '2' ? styles.both : styles.one} ${joined(marks[day], hour)}`}>
+                  {mark === '2' && blockTime(marks[day], hour)}
+                </i>
+              );
             })}
           </div>
         ))}

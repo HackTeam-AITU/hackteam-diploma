@@ -11,7 +11,7 @@ interface AvatarProps {
 export function Avatar({ name, role, size = 48 }: AvatarProps) {
   return (
     <svg className={`${styles.avatar} ${styles[toneFor(role)]}`} width={size} height={size} viewBox="-22 -22 160 160" aria-hidden="true">
-      {pixelCells(name).map(({ x, y, filled }) => filled && <rect key={`${x}-${y}`} x={x} y={y} width="20" height="20" />)}
+      {pixelCells(name).map(({ x, y, filled }) => filled && <rect key={`${x}-${y}`} x={x} y={y} width="20" height="20" rx="6" />)}
     </svg>
   );
 }

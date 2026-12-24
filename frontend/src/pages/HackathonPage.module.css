@@ -11,10 +11,12 @@
   flex-direction: column;
   justify-content: space-between;
   aspect-ratio: 1;
-  padding: 12%;
+  padding: 14%;
+  border-radius: 22%;
   background: var(--primary);
   color: var(--on-primary);
   container-type: inline-size;
+  animation: var(--pop);
 }
 
 .days strong {
@@ -48,17 +50,21 @@
   line-height: 1.4;
 }
 
-.legend li {
-  padding-top: 12px;
-  border-top: 6px solid var(--primary);
+.legend li::before {
+  content: '';
+  display: block;
+  height: 6px;
+  margin-bottom: 12px;
+  border-radius: 3px;
+  background: var(--primary);
 }
 
-.legend li[data-kind='closes'] {
-  border-color: var(--ink);
+.legend li[data-kind='closes']::before {
+  background: var(--ink);
 }
 
-.legend li[data-kind='trial'] {
-  border-color: var(--amber);
+.legend li[data-kind='trial']::before {
+  background: var(--amber);
 }
 
 .legend strong {

@@ -75,7 +75,7 @@ function People() {
       </p>
 
       {found.length > 0 ? (
-        <ul className={styles.people}>
+        <ul className={`rows stagger ${styles.people}`}>
           {found.map((candidate) => {
             const { score, outOf } = scoreOf(candidate.criteria);
             const invitation = sentInvitations.find(({ to }) => to === candidate.name);
@@ -140,7 +140,7 @@ function People() {
 function Teams() {
   const { askedTeamIds, registeredIds, update } = useDemo();
   return (
-    <ul className={styles.teams}>
+    <ul className={`stagger ${styles.teams}`}>
       {teamAds.map((ad) => {
         const hackathon = hackathons.find(({ id }) => id === ad.hackathonId)!;
         const { days, month } = eventDays(hackathon);

@@ -56,8 +56,9 @@
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     padding-bottom: env(safe-area-inset-bottom);
-    border-top: 1px solid var(--line);
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
     background: var(--page);
+    box-shadow: 0 -6px 24px rgb(14 26 51 / 0.1);
   }
 
   .bottomBar a {
@@ -65,16 +66,27 @@
     justify-items: center;
     align-content: center;
     gap: 2px;
-    height: 67px;
+    height: 68px;
     color: var(--muted);
     font-size: 13px;
     font-weight: 500;
     text-decoration: none;
   }
 
+  .bottomBar svg {
+    box-sizing: content-box;
+    padding: 3px 16px;
+    border-radius: 15px;
+    transition: background-color var(--quick);
+  }
+
   .bottomBar a[aria-current='page'] {
     color: var(--primary);
     font-weight: 600;
+  }
+
+  .bottomBar a[aria-current='page'] svg {
+    background: var(--primary-tint);
   }
 
   .bottomBar a:focus-visible {

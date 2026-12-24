@@ -14,6 +14,39 @@
   max-width: 228px;
   transform: rotate(-2deg);
   transform-origin: 50% 0;
+  transition: rotate 700ms var(--ease);
+  animation: hang 1500ms var(--hang-delay, 0ms) ease-in-out backwards;
+}
+
+@media (hover: hover) {
+  .badge:hover {
+    rotate: 2.5deg;
+  }
+}
+
+/* Drops from the rail and swings until it rests. */
+@keyframes hang {
+  from {
+    translate: 0 -105%;
+    animation-timing-function: var(--ease);
+  }
+
+  35% {
+    translate: 0 0;
+    rotate: 2.8deg;
+  }
+
+  55% {
+    rotate: -1.7deg;
+  }
+
+  72% {
+    rotate: 0.9deg;
+  }
+
+  87% {
+    rotate: -0.4deg;
+  }
 }
 
 .amber {
@@ -49,7 +82,7 @@
   flex: none;
   width: 52px;
   height: 18px;
-  border-radius: 0 0 6px 6px;
+  border-radius: 9px;
   background: var(--muted);
 }
 
@@ -77,7 +110,7 @@
   width: calc(100% - 32px);
   height: auto;
   margin: 0 16px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--avatar-tint);
 }
 

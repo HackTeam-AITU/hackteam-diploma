@@ -4,8 +4,7 @@
   gap: 20px;
   overflow: hidden;
   padding: 0 clamp(16px, 4vw, 56px) 56px;
-  border-top: 10px solid var(--ink);
-  border-radius: 6px 6px var(--radius-panel) var(--radius-panel);
+  border-radius: var(--radius-panel);
   background: var(--surface);
 }
 
@@ -14,6 +13,18 @@
   flex: 1 1 0;
   justify-content: center;
   min-width: 0;
+}
+
+.rack li:nth-child(2) {
+  --hang-delay: 110ms;
+}
+
+.rack li:nth-child(3) {
+  --hang-delay: 220ms;
+}
+
+.rack li:nth-child(n + 4) {
+  --hang-delay: 330ms;
 }
 
 .details {
@@ -80,6 +91,8 @@
 
   .rack li {
     --strap-length: 48px;
+
+    padding-inline: 6px;
   }
 
   /* The lower badges hang from the ones above them. */

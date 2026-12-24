@@ -1,6 +1,7 @@
 .hero {
   overflow: hidden;
   padding: 0 var(--gutter);
+  border-radius: 0 0 clamp(32px, 4vw, 56px) clamp(32px, 4vw, 56px);
   background: var(--surface);
 }
 
@@ -45,6 +46,16 @@
   width: 100%;
   height: clamp(530px, 80vw, 700px);
   padding: 0 8px;
+  /* Badges drop in from above, but never over the text. */
+  clip-path: inset(0 -100vw -100vw);
+}
+
+.rack > :nth-child(2) {
+  --hang-delay: 110ms;
+}
+
+.rack > :nth-child(3) {
+  --hang-delay: 220ms;
 }
 
 .discover {
@@ -83,7 +94,6 @@
 .events li {
   display: flex;
   flex: 1;
-  border-top: 1px solid var(--line);
 }
 
 .events a {
@@ -91,15 +101,9 @@
   flex: 1;
   align-items: center;
   gap: 16px;
-  padding: 20px 8px;
-  color: var(--ink);
+  padding-block: 14px;
   font-size: 16px;
   line-height: 1.4;
-  text-decoration: none;
-}
-
-.events a:hover {
-  background: var(--surface-hover);
 }
 
 .events svg {
@@ -144,7 +148,7 @@
 
 .match {
   padding: clamp(24px, 3vw, 44px);
-  border-radius: 28px;
+  border-radius: var(--radius-panel);
   background: var(--surface);
 }
 
@@ -208,6 +212,7 @@
 
 .trial {
   padding: clamp(56px, 7vw, 96px) var(--gutter);
+  border-radius: clamp(32px, 4vw, 56px) clamp(32px, 4vw, 56px) 0 0;
   background: var(--primary);
   color: var(--on-primary);
 }
@@ -240,14 +245,14 @@
 .trial ol {
   display: grid;
   grid-template-columns: 2fr 1fr 3fr;
-  gap: 8px;
+  gap: 12px;
   margin-top: clamp(32px, 4vw, 56px);
 }
 
 .trial li {
   padding: 24px 26px 28px;
   border: 2px solid var(--page);
-  border-radius: 20px;
+  border-radius: var(--radius-card);
 }
 
 .trial li:first-child {
@@ -289,9 +294,18 @@
 
   /* The badges no longer hang from the header, so they get their own rail. */
   .rack {
+    position: relative;
     max-width: 760px;
-    border-top: 10px solid var(--ink);
-    border-radius: 5px 5px 0 0;
+    padding-top: 10px;
+  }
+
+  .rack::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 10px;
+    border-radius: 5px;
+    background: var(--ink);
   }
 
   .discover {

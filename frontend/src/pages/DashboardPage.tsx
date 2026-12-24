@@ -35,7 +35,7 @@ export function DashboardPage() {
         </Link>
       </PageHeader>
 
-      <ol className={styles.steps}>
+      <ol className={`stagger ${styles.steps}`}>
         {steps.map(({ title, note, to }, index) => (
           <li key={title} data-state={index < current ? 'done' : index === current ? 'current' : 'next'} aria-current={index === current ? 'step' : undefined}>
             <Link to={to}>
@@ -51,7 +51,7 @@ export function DashboardPage() {
         <section>
           <h2>{firstName}, your tasks</h2>
           {myTasks.length > 0 ? (
-            <ul className={styles.list}>
+            <ul className={`rows ${styles.list}`}>
               {myTasks.map((task) => (
                 <li key={task.id}>
                   <Link to={joined ? '/team/tasks' : '/trial'}>
@@ -73,7 +73,7 @@ export function DashboardPage() {
           {otherEvents.length > 0 && (
             <>
               <h2 className={styles.other}>Other events</h2>
-              <ul className={styles.list}>
+              <ul className={`rows ${styles.list}`}>
                 {otherEvents.map(({ id, name }) => (
                   <li key={id}>
                     <Link to={`/hackathons/${id}`}>

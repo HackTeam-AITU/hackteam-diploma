@@ -1,0 +1,18 @@
+/* Rows of points appear from the bottom, one after another. */
+.points {
+  animation: fill calc(var(--rows) * 55ms) 200ms steps(var(--rows)) backwards paused;
+}
+
+.seen .points {
+  animation-play-state: running;
+}
+
+@keyframes fill {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}

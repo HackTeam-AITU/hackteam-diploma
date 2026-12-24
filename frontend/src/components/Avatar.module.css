@@ -1,6 +1,6 @@
 .avatar {
   flex: none;
-  border-radius: 22%;
+  border-radius: var(--radius-cell);
 }
 
 .blue {

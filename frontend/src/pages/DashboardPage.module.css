@@ -2,7 +2,7 @@
 .steps {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
+  gap: 12px;
 }
 
 .steps a {
@@ -11,7 +11,7 @@
   height: 100%;
   padding: 20px;
   border: 2px solid var(--line);
-  border-radius: 20px;
+  border-radius: var(--radius-card);
   color: var(--ink);
   font-size: 16px;
   line-height: 1.4;
@@ -29,6 +29,7 @@
   height: 36px;
   margin-bottom: 40px;
   border: 1.5px solid var(--control-line);
+  border-radius: var(--radius-cell);
   font-weight: 600;
 }
 
@@ -69,27 +70,13 @@
   margin-top: 20px;
 }
 
-.list li {
-  border-top: 1px solid var(--line);
-}
-
-.list li:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
 .list a {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 18px 8px;
-  color: var(--ink);
+  padding-block: 14px;
   font-size: 16px;
-  text-decoration: none;
-}
-
-.list a:hover {
-  background: var(--surface-hover);
 }
 
 .list strong {

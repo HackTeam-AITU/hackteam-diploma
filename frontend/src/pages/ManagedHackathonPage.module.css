@@ -14,7 +14,7 @@
   width: 40px;
   height: 40px;
   border: 2px dashed var(--control-line);
-  border-radius: 22%;
+  border-radius: var(--radius-cell);
 }
 
 .note {

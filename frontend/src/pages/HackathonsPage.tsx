@@ -54,7 +54,7 @@ export function HackathonsPage() {
           </p>
 
           {found.length > 0 ? (
-            <ul className={styles.list}>
+            <ul className={`rows stagger ${styles.list}`}>
               {found.map((hackathon) => {
                 const registered = registeredIds.includes(hackathon.id);
                 return (

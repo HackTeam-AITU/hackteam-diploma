@@ -22,7 +22,7 @@ export function SiteHeader({ items, children }: { items: NavItem[]; children: Re
         <svg aria-hidden="true" width="24" height="30" viewBox="0 0 24 30">
           <rect width="24" height="30" rx="6" fill="var(--primary)" />
           <rect x="7" y="5" width="10" height="3" rx="1.5" fill="#fff" />
-          <path d="M6 13h5v5H6zM13 13h5v5h-5zM6 20h5v5H6z" fill="#fff" />
+          <path d="M8.5 15.5h0M15.5 15.5h0M8.5 22.5h0" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
         </svg>
         HackTeam
       </Link>

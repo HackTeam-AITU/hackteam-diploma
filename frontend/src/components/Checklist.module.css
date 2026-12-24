@@ -16,11 +16,13 @@
   place-items: center;
   width: 28px;
   height: 28px;
+  border-radius: var(--radius-cell);
 }
 
 .ready {
   background: var(--primary);
   color: var(--on-primary);
+  animation: var(--pop);
 }
 
 .missing {

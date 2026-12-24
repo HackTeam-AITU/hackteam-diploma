@@ -13,7 +13,7 @@ export function CountGrid({ filled, total, label, columns }: CountGridProps) {
   return (
     <div className={styles.grid} style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }} role="img" aria-label={`${filled} of ${total} ${label}`}>
       {Array.from({ length: total }, (_, index) => (
-        <span key={index} className={index < filled ? styles.filled : undefined} />
+        <span key={index} className={index < filled ? styles.filled : undefined} style={{ animationDelay: `${index * 10}ms` }} />
       ))}
     </div>
   );

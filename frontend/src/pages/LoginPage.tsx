@@ -28,7 +28,7 @@ export function LoginPage() {
         </Field>
         <button className="button button-primary">Sign in</button>
         <p className="muted small">
-          New here? <Link to="/register">Create an account</Link>
+          New here? <Link className="text-link" to="/register">Create an account</Link>
         </p>
       </form>
     </AuthLayout>

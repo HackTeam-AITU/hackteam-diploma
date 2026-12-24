@@ -14,7 +14,7 @@
   display: block;
   padding: 16px 20px;
   border: 2px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-control);
   background: none;
   color: var(--muted);
   font-size: 16px;
@@ -70,7 +70,7 @@
 .criterion > div {
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
-  gap: 4px;
+  gap: 6px;
 }
 
 /* Ten squares, one per point, filled up to the chosen one. */
@@ -79,10 +79,12 @@
   display: grid;
   place-items: center;
   height: 52px;
+  border-radius: 16px;
   background: var(--surface);
   color: var(--muted);
   font-size: 16px;
   font-weight: 600;
+  transition: background-color var(--quick);
 }
 
 .criterion label:hover {

@@ -22,7 +22,7 @@ export function ParticipantBadge({ name, skills, role, variant }: ParticipantBad
         <div className={styles.slot} />
         <svg className={styles.avatar} viewBox="-22 -22 160 160" aria-hidden="true">
           {pixelCells(variant === 'blank' ? '' : name).map(({ x, y, filled }) => (
-            <rect key={`${x}-${y}`} x={x} y={y} width="20" height="20" className={filled ? styles.filled : styles.empty} />
+            <rect key={`${x}-${y}`} x={x} y={y} width="20" height="20" rx="6" className={filled ? styles.filled : styles.empty} />
           ))}
         </svg>
         <div className={styles.text}>

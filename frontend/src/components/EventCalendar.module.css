@@ -20,6 +20,7 @@
   display: grid;
   place-items: center;
   aspect-ratio: 1;
+  border-radius: var(--radius-cell);
   background: var(--surface-hover);
   color: var(--muted);
   font-size: 15px;
@@ -69,6 +70,7 @@
   content: '';
   width: 14px;
   height: 14px;
+  border-radius: var(--radius-cell);
   background: var(--primary);
 }
 

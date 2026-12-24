@@ -7,7 +7,7 @@
 .choices > div {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
 }
 
 .choices label {
@@ -27,11 +27,15 @@
 
 .choices span {
   display: block;
-  padding: 9px 16px;
+  padding: 9px 18px;
   border: 1.5px solid var(--control-line);
-  border-radius: 12px;
+  border-radius: var(--radius-small);
   font-size: 16px;
   font-weight: 500;
+  transition:
+    color var(--quick),
+    background-color var(--quick),
+    border-color var(--quick);
 }
 
 .choices input:hover:not(:checked) + span {
@@ -63,15 +67,19 @@
   height: 30px;
   margin: 0;
   border: 1.5px solid var(--control-line);
-  border-radius: 8px;
-  background: linear-gradient(var(--control-line), var(--control-line)) 5px center / 18px 18px no-repeat var(--page);
+  border-radius: 15px;
+  background: radial-gradient(closest-side, var(--control-line) 95%, transparent) 4px center / 20px 20px no-repeat var(--page);
   appearance: none;
   cursor: pointer;
+  transition:
+    background-color var(--quick),
+    background-position var(--quick),
+    border-color var(--quick);
 }
 
 .switch input:checked {
   border-color: var(--primary);
-  background: linear-gradient(var(--on-primary), var(--on-primary)) 26px center / 18px 18px no-repeat var(--primary);
+  background: radial-gradient(closest-side, var(--on-primary) 95%, transparent) 25px center / 20px 20px no-repeat var(--primary);
 }
 
 .switch strong {

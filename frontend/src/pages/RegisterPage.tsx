@@ -44,7 +44,7 @@ export function RegisterPage() {
         </Field>
         <button className="button button-primary">Create account</button>
         <p className="muted small">
-          Already have an account? <Link to="/login">Sign in</Link>
+          Already have an account? <Link className="text-link" to="/login">Sign in</Link>
         </p>
       </form>
     </AuthLayout>

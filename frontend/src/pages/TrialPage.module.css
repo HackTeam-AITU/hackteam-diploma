@@ -2,14 +2,14 @@
 .timeline {
   display: grid;
   grid-template-columns: 2fr 1fr;
-  gap: 8px;
+  gap: 12px;
   margin-bottom: 32px;
 }
 
 .timeline li {
   padding: 20px 24px 22px;
   border: 2px solid var(--control-line);
-  border-radius: 20px;
+  border-radius: var(--radius-card);
 }
 
 .timeline li:first-child {

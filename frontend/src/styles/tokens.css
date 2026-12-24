@@ -2,10 +2,10 @@
   --ink: #0e1a33;
   --muted: #42506e;
   --page: #ffffff;
-  --surface: #dfe7f3;
-  --surface-hover: #f1f5fb;
-  --line: #c3cfe2;
-  --line-on-surface: #b4c2db;
+  --surface: #e4ebf7;
+  --surface-hover: #f1f5fc;
+  --line: #d0daea;
+  --line-on-surface: #c0cce2;
   --control-line: #5d6b8a;
 
   --primary: #1b45e0;
@@ -17,9 +17,19 @@
   --cell-empty: #b9c7e3;
   --danger: #b3261e;
 
-  --radius-control: 14px;
-  --radius-card: 24px;
-  --radius-panel: 28px;
+  /* Small squares such as points, days and marks. */
+  --radius-cell: 30%;
+  --radius-small: 14px;
+  --radius-control: 18px;
+  --radius-card: 26px;
+  --radius-panel: 34px;
   --gutter: clamp(16px, 3.4vw, 48px);
   --content: 1344px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --quick: 160ms var(--ease);
+  /* CSS modules rename the animations they mention, so shared ones are used through these variables. */
+  --enter: enter 420ms var(--ease) backwards;
+  --pop: pop 280ms var(--ease) backwards;
+  --fade: fade 240ms ease-out;
 }
