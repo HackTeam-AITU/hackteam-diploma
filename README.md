@@ -96,6 +96,7 @@ The following documentation is available or prepared for inclusion in the `docs/
 | Backend, database and API comparison | [Technology Comparison](docs/technology-comparison.md) |
 | Functional/non-functional requirements | [Requirements Specification](docs/requirements.md) |
 | Context, use case and component architecture | [System Architecture](docs/architecture.md) and [editable diagrams](diagrams/README.md) |
+| Shared tables and REST endpoints | [Data Model and API Contracts](docs/data-model-and-api.md) |
 | UX/UI prototype, desktop and mobile views | [UX/UI Prototype](docs/ux-prototype.md) · [Figma](https://www.figma.com/design/8bzbLOmT1FdyWSTS0ABgdy?node-id=5-2) |
 | Verification and research protocol | [Evaluation Plan](docs/evaluation-plan.md) |
 | Roadmap, dependencies, responsibilities and risks | [Project Management and Risks](docs/project-management-risks.md) |

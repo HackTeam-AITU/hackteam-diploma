@@ -8,6 +8,7 @@ This directory contains the architecture diagrams for the HackTeam diploma proje
 1. System Context Diagram
 2. Use Case Diagram
 3. Component Diagram
+4. Entity-Relationship Diagram
 
 Each diagram is provided in two formats:
 
@@ -16,4 +17,4 @@ Each diagram is provided in two formats:
 
 The diagrams represent the preliminary system architecture and may be updated based on requirements and supervisor feedback.
 
-Related YouTrack issue: HACK-7.
+Related YouTrack issues: HACK-7, HACK-14 (Entity-Relationship Diagram).
