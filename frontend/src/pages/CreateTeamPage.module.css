@@ -1,0 +1,18 @@
+.error {
+  margin-top: 8px;
+  color: var(--danger);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.preview {
+  --strap-length: 72px;
+
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  overflow: hidden;
+  padding: 0 20px 48px;
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}

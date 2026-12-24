@@ -1,0 +1,81 @@
+.calendar {
+  display: grid;
+  gap: 28px;
+}
+
+.calendar h2 {
+  margin-bottom: 12px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.days span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--surface-hover);
+  color: var(--muted);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.days .event,
+.days .registered,
+.days .trial {
+  font-weight: 600;
+}
+
+.days .event {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.days .registered {
+  background: var(--ink);
+  color: var(--on-primary);
+}
+
+.days .trial {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+.days span[data-highlighted] {
+  outline: 3px solid var(--amber);
+  outline-offset: -3px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font-size: 16px;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend li::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background: var(--primary);
+}
+
+.legend .registered::before {
+  background: var(--ink);
+}
+
+.legend .trial::before {
+  background: var(--amber);
+}

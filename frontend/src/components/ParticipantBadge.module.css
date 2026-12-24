@@ -1,0 +1,129 @@
+.badge {
+  --strap: var(--primary);
+  --strap-length: clamp(56px, 6vw, 84px);
+  --avatar-ink: var(--primary);
+  --avatar-tint: var(--primary-tint);
+  --role: var(--primary);
+  --on-role: var(--on-primary);
+
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  max-width: 228px;
+  transform: rotate(-2deg);
+  transform-origin: 50% 0;
+}
+
+.amber {
+  --strap: var(--amber);
+  --strap-length: clamp(72px, 7.5vw, 108px);
+  --avatar-ink: var(--ink);
+  --avatar-tint: var(--amber-tint);
+  --role: var(--amber);
+  --on-role: var(--ink);
+
+  transform: rotate(2.5deg);
+}
+
+.blank {
+  --strap: var(--ink);
+  --strap-length: clamp(120px, 12vw, 172px);
+  --avatar-tint: var(--surface-hover);
+  --role: var(--page);
+  --on-role: var(--primary);
+
+  transform: rotate(1deg);
+}
+
+.strap {
+  flex: none;
+  width: 36px;
+  height: var(--strap-length);
+  margin-top: -10px;
+  background: var(--strap);
+}
+
+.clip {
+  flex: none;
+  width: 52px;
+  height: 18px;
+  border-radius: 0 0 6px 6px;
+  background: var(--muted);
+}
+
+.card {
+  flex: none;
+  container-type: inline-size;
+  width: 100%;
+  margin-top: -4px;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--page);
+  box-shadow: 0 14px 32px rgb(14 26 51 / 0.14);
+}
+
+.slot {
+  width: 64px;
+  height: 12px;
+  margin: 16px auto 14px;
+  border-radius: 6px;
+  background: var(--line);
+}
+
+.avatar {
+  display: block;
+  width: calc(100% - 32px);
+  height: auto;
+  margin: 0 16px;
+  border-radius: 12px;
+  background: var(--avatar-tint);
+}
+
+.filled {
+  fill: var(--avatar-ink);
+}
+
+.empty {
+  fill: none;
+}
+
+.blank .empty {
+  fill: #d3ddee;
+}
+
+.text {
+  padding: 16px 16px 18px;
+}
+
+.name {
+  font-size: var(--name-size);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.name span {
+  display: block;
+}
+
+.skills {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.role {
+  padding: 13px 16px;
+  background: var(--role);
+  color: var(--on-role);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.blank .role {
+  border-top: 2px dashed var(--primary);
+}

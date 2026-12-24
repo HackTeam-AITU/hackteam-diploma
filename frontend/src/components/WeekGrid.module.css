@@ -1,0 +1,73 @@
+.grid {
+  display: grid;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hour {
+  display: grid;
+  grid-template-columns: 46px repeat(7, minmax(0, 1fr));
+  align-items: center;
+}
+
+.hour span {
+  color: var(--muted);
+}
+
+.hour b {
+  padding-bottom: 6px;
+  color: var(--muted);
+  font-weight: 500;
+  text-align: center;
+}
+
+.hour i,
+.hour button::before {
+  display: block;
+  height: 28px;
+  margin: 2px;
+  background: var(--surface-hover);
+}
+
+.hour .one {
+  background: var(--cell-empty);
+}
+
+.hour .both {
+  background: var(--primary);
+}
+
+.hour button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.hour button::before {
+  content: '';
+  background: var(--surface);
+}
+
+.hour button:hover::before {
+  background: var(--cell-empty);
+}
+
+.hour button[aria-pressed='true']::before {
+  background: var(--primary);
+}
+
+.hour button:focus-visible {
+  position: relative;
+  outline-offset: 0;
+}
+
+.picker {
+  user-select: none;
+}
+
+@media (pointer: coarse), (max-width: 600px) {
+  .hour button::before {
+    height: 40px;
+  }
+}

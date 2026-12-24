@@ -1,0 +1,39 @@
+.invitation {
+  display: grid;
+  gap: 20px;
+}
+
+.invitation h3 {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.invitation h3 + p {
+  margin-top: -8px;
+}
+
+.members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+}
+
+.sent li {
+  display: grid;
+  gap: 12px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+.sent li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.answer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+}

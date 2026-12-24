@@ -1,0 +1,75 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  align-items: start;
+  gap: 48px clamp(32px, 5vw, 80px);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px 32px;
+}
+
+.filters > :first-child {
+  flex: 1 1 260px;
+}
+
+.filters > label {
+  flex: 1 1 100%;
+}
+
+.count {
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.list {
+  margin-top: 12px;
+}
+
+.list li {
+  border-top: 1px solid var(--line);
+}
+
+.list li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.list a {
+  display: flex;
+  padding: 26px 8px;
+  text-decoration: none;
+}
+
+.list a:hover {
+  background: var(--surface-hover);
+}
+
+.empty {
+  margin-top: 20px;
+}
+
+.calendar {
+  position: sticky;
+  top: 32px;
+}
+
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .calendar {
+    position: static;
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 720px) {
+  .list a {
+    padding: 22px 0;
+  }
+}

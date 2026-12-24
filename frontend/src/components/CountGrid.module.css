@@ -1,0 +1,13 @@
+.grid {
+  display: grid;
+  gap: 4px;
+}
+
+.grid span {
+  aspect-ratio: 1;
+  background: var(--cell-empty);
+}
+
+.grid .filled {
+  background: var(--primary);
+}

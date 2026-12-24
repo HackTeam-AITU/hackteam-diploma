@@ -1,0 +1,32 @@
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 24px;
+}
+
+.aside {
+  position: sticky;
+  top: 24px;
+  display: grid;
+  gap: 40px;
+}
+
+.preview {
+  display: grid;
+  gap: 24px;
+  padding: 28px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-panel);
+}
+
+/* The narrow column shows the row the way a phone does. */
+.preview > div {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 1000px) {
+  .aside {
+    position: static;
+  }
+}

@@ -1,0 +1,164 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  align-items: start;
+  gap: 32px clamp(32px, 5vw, 72px);
+}
+
+.projects {
+  display: grid;
+  gap: 8px;
+}
+
+.projects button {
+  display: block;
+  padding: 16px 20px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: none;
+  color: var(--muted);
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.projects button:hover {
+  border-color: var(--control-line);
+}
+
+.projects button[aria-pressed='true'] {
+  border-color: var(--primary);
+  background: var(--primary-tint);
+}
+
+.projects strong {
+  display: block;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.rubric {
+  display: grid;
+  gap: 32px;
+}
+
+.project {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.project h2 {
+  font-size: 40px;
+  letter-spacing: -0.035em;
+}
+
+.links {
+  display: flex;
+  gap: 24px;
+}
+
+.criterion legend {
+  margin-bottom: 10px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.criterion > div {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+}
+
+/* Ten squares, one per point, filled up to the chosen one. */
+.criterion label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 52px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.criterion label:hover {
+  background: var(--cell-empty);
+  color: var(--ink);
+}
+
+.criterion label[data-filled='true'] {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.criterion input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.criterion label:focus-within:has(:focus-visible) {
+  z-index: 1;
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.total > p {
+  color: var(--muted);
+}
+
+.total strong {
+  margin-right: 6px;
+  color: var(--primary);
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.total > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  font-size: 16px;
+}
+
+.error {
+  color: var(--danger);
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .criterion > div {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .total > div,
+  .total button {
+    width: 100%;
+  }
+}

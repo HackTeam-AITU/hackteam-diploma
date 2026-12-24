@@ -1,0 +1,25 @@
+:root {
+  --ink: #0e1a33;
+  --muted: #42506e;
+  --page: #ffffff;
+  --surface: #dfe7f3;
+  --surface-hover: #f1f5fb;
+  --line: #c3cfe2;
+  --line-on-surface: #b4c2db;
+  --control-line: #5d6b8a;
+
+  --primary: #1b45e0;
+  --primary-hover: #1436b8;
+  --primary-tint: #dce5fb;
+  --on-primary: #ffffff;
+  --amber: #ffb45c;
+  --amber-tint: #ffddb3;
+  --cell-empty: #b9c7e3;
+  --danger: #b3261e;
+
+  --radius-control: 14px;
+  --radius-card: 24px;
+  --radius-panel: 28px;
+  --gutter: clamp(16px, 3.4vw, 48px);
+  --content: 1344px;
+}

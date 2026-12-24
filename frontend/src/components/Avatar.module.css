@@ -1,0 +1,36 @@
+.avatar {
+  flex: none;
+  border-radius: 22%;
+}
+
+.blue {
+  background: var(--primary-tint);
+  fill: var(--primary);
+}
+
+:global(.panel) .blue {
+  background: var(--page);
+}
+
+.amber {
+  background: var(--amber-tint);
+  fill: var(--ink);
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.person strong {
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.details {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.4;
+}

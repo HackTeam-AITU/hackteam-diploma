@@ -1,0 +1,22 @@
+.members {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.members > span {
+  display: flex;
+  gap: 6px;
+}
+
+/* An empty place in the team. */
+.members i {
+  width: 40px;
+  height: 40px;
+  border: 2px dashed var(--control-line);
+  border-radius: 22%;
+}
+
+.note {
+  margin-top: 20px;
+}

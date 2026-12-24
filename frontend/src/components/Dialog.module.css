@@ -1,0 +1,32 @@
+.dialog {
+  width: min(560px, calc(100vw - 32px));
+  padding: 28px;
+  border: 0;
+  border-radius: var(--radius-panel);
+  color: var(--ink);
+}
+
+.dialog::backdrop {
+  background: rgb(14 26 51 / 0.5);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.title button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid var(--control-line);
+  border-radius: 12px;
+  background: none;
+  cursor: pointer;
+}
