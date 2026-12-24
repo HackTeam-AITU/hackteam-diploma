@@ -1,0 +1,30 @@
+.checks {
+  display: grid;
+  gap: 12px;
+}
+
+.checks li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ready,
+.missing {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-cell);
+}
+
+.ready {
+  background: var(--primary);
+  color: var(--on-primary);
+  animation: var(--pop);
+}
+
+.missing {
+  border: 2px dashed var(--control-line);
+}

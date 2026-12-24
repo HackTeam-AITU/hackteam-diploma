@@ -1,0 +1,115 @@
+.header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 76px;
+  padding: 16px var(--gutter);
+  background: var(--page);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.nav > a {
+  position: relative;
+  padding: 10px 14px;
+}
+
+.nav a:not(:global(.button)) {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.nav a:not(:global(.button)):hover,
+.nav a[aria-current='page'] {
+  color: var(--ink);
+}
+
+.nav > a[aria-current='page']:not(:global(.button))::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: calc(50% - 10px);
+  width: 20px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--primary);
+  animation: var(--pop);
+}
+
+.nav > a:global(.button) {
+  margin-left: 8px;
+  padding: 9px 20px;
+  border-radius: var(--radius-small);
+}
+
+.menuButton {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid var(--control-line);
+  border-radius: var(--radius-small);
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+@media (max-width: 960px) {
+  .menuButton {
+    display: grid;
+  }
+
+  .nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8px var(--gutter) 24px;
+    border-radius: 0 0 var(--radius-panel) var(--radius-panel);
+    background: var(--page);
+    box-shadow: 0 14px 32px rgb(14 26 51 / 0.14);
+    font-size: 18px;
+    animation: var(--fade);
+  }
+
+  .nav[data-open='false'] {
+    display: none;
+  }
+
+  .nav > a:not(:global(.button)) {
+    padding: 9px 0;
+  }
+
+  .nav > a[aria-current='page']:not(:global(.button))::after {
+    top: calc(50% - 2px);
+    right: 4px;
+    left: auto;
+  }
+
+  .nav > a:global(.button) {
+    margin: 8px 0 0;
+    padding: 13px 20px;
+  }
+}

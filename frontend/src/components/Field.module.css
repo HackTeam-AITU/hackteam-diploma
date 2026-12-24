@@ -1,0 +1,55 @@
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 8px;
+}
+
+.field label {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.control {
+  width: 100%;
+  min-height: 52px;
+  padding: 11px 16px;
+  border: 1.5px solid var(--control-line);
+  border-radius: var(--radius-control);
+  background-color: var(--page);
+}
+
+.control::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.control:focus-visible {
+  border-color: var(--ink);
+  outline-offset: 0;
+}
+
+.control[aria-invalid] {
+  border: 2px solid var(--danger);
+}
+
+textarea.control {
+  min-height: 116px;
+  resize: vertical;
+}
+
+select.control {
+  padding-right: 44px;
+}
+
+.hint,
+.error {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.error {
+  color: var(--danger);
+  font-weight: 500;
+}

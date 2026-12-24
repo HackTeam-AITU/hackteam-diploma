@@ -1,0 +1,44 @@
+.current {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: 40px clamp(32px, 6vw, 96px);
+}
+
+.places,
+.teams {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+}
+
+.places h2 {
+  font-size: 36px;
+  letter-spacing: -0.03em;
+}
+
+.teams h3 {
+  min-height: 42px;
+  padding-top: 12px;
+}
+
+.current p {
+  color: var(--muted);
+}
+
+.current strong {
+  margin-right: 4px;
+  color: var(--primary);
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+h2.heading {
+  margin: 56px 0 12px;
+}
+
+@media (max-width: 900px) {
+  .current {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

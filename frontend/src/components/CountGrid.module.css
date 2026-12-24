@@ -1,0 +1,15 @@
+.grid {
+  display: grid;
+  gap: 4px;
+}
+
+.grid span {
+  aspect-ratio: 1;
+  border-radius: var(--radius-cell);
+  background: var(--cell-empty);
+}
+
+.grid .filled {
+  background: var(--primary);
+  animation: var(--pop);
+}
