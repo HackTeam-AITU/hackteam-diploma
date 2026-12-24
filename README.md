@@ -73,6 +73,8 @@ The [Technology Comparison](docs/technology-comparison.md) supports the followin
 
 These choices describe the intended implementation; the project does not currently claim a functioning production deployment.
 
+The backend is in [`backend/`](backend/README.md), which explains how to run and test it. It currently covers accounts, login sessions and platform roles.
+
 ## Team and responsibilities
 
 - **Rakhmetulla Madina Bauyrzhankyzy:** participant profiles, matching method, Trial Sprint, and research evaluation.
