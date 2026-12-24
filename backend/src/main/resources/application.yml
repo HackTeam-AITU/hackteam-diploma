@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: hackteam-backend
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/hackteam}
+    username: ${DB_USER:hackteam}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.default_batch_fetch_size: 50
+
+server:
+  servlet:
+    session:
+      cookie:
+        same-site: lax
+        secure: ${SESSION_COOKIE_SECURE:false}
+
+springdoc:
+  swagger-ui:
+    csrf:
+      enabled: true
+
+hackteam:
+  admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
