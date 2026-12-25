@@ -10,9 +10,20 @@ html {
 
 body {
   margin: 0;
+  padding-top: env(safe-area-inset-top);
   background: var(--page);
   color: var(--ink);
   font: 400 18px/1.55 'Onest Variable', system-ui, sans-serif;
+}
+
+/* In the iPhone app the page reaches the top of the screen. This keeps scrolled content from showing behind the clock. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 3;
+  height: env(safe-area-inset-top);
+  background: var(--page);
 }
 
 h1,
