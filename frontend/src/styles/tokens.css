@@ -23,7 +23,8 @@
   --radius-control: 18px;
   --radius-card: 26px;
   --radius-panel: 34px;
-  --gutter: clamp(16px, 3.4vw, 48px);
+  /* On a phone held sideways the content also stays clear of the camera cutout. */
+  --gutter: max(clamp(16px, 3.4vw, 48px), env(safe-area-inset-left), env(safe-area-inset-right));
   --content: 1344px;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);

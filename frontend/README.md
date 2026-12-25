@@ -20,6 +20,21 @@ npm run dev
 
 Open http://localhost:5173. Requests to `/api` are forwarded to the backend at http://localhost:8080.
 
+## Home screen icon
+
+`public/manifest.webmanifest` and the icons in `public/` let people add the site to the home screen of a phone, where it opens without the browser bars. On an iPhone: Safari, Share, Add to Home Screen.
+
+## iPhone app
+
+`ios/` is an Xcode project made with [Capacitor](https://capacitorjs.com). It puts the built pages inside a native app, so the app starts without a server. A Mac with Xcode 26.6 or later and its iOS component (Settings > Components) is required.
+
+```
+npm run ios
+npx cap open ios
+```
+
+The first command builds the pages and copies them into the project. Run it again after every change in `src/`. In Xcode, choose your team under Signing & Capabilities, select your iPhone and press Run.
+
 ## Build
 
 ```
